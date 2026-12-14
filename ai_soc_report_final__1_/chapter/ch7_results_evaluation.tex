@@ -18,26 +18,33 @@ Tier-1 triage requires accurately mapping raw telemetry to MITRE ATT\&CK techniq
 \centering
 \caption{MITRE ATT\&CK technique classification performance across 36 attack scenarios (54 target technique instances).}
 \label{tab:mitre_classification_metrics}
-\small
-\begin{tabularx}{\textwidth}{@{}l c c c c c c c@{}}
-\toprule
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|c|c|c|}
+\hline
 \textbf{Operational Mode} & \textbf{Precision} & \textbf{Recall} & \textbf{Macro F1} & \textbf{Micro F1} & \textbf{TP} & \textbf{FP} & \textbf{FN} \\
-\midrule
+\hline
 \texttt{llm\_only}       & \textbf{0.9861} & \textbf{0.8611} & \textbf{0.9028} & \textbf{0.8889} & \textbf{44} & \textbf{1} & \textbf{10} \\
+\hline
 \texttt{standard\_rag}   & 0.9583          & 0.8333          & 0.8750          & 0.8776          & 43          & \textbf{1} & 11          \\
+\hline
 \texttt{evidence\_aware} & 0.9398          & 0.8333          & 0.8611          & 0.8600          & 43          & 3          & 11          \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
 \begin{figure}[!htbp]
 \centering
-\centerline{\includegraphics[width=1.04\textwidth]{figures/figure1_classification.png}}\vspace{4pt}
-{\small (a) Multi-metric MITRE ATT\&CK technique classification comparison (Precision, Recall, Macro F1, Micro F1).}\vspace{12pt}
-\centerline{\includegraphics[width=1.0\textwidth]{figures/figure1_confusion_counts.png}}\vspace{4pt}
-{\small (b) Underlying confusion counts (True Positives, False Positives, False Negatives).}
+\centerline{\includegraphics[width=1.04\textwidth]{figures/figure1_classification.png}}
 \caption{MITRE ATT\&CK technique classification performance across operational modes (36 attack scenarios, 54 target technique instances).}
 \label{fig:mitre_classification_eval}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\centerline{\includegraphics[width=1.02\textwidth]{figures/figure1_confusion_counts.png}}
+\caption{Underlying MITRE ATT\&CK classification confusion counts (True Positives, False Positives, False Negatives) across 36 attack scenarios.}
+\label{fig:mitre_confusion_eval}
 \end{figure}
 
 \subsection{Deep-Dive Analysis of the F1 Discrepancy}
@@ -56,18 +63,18 @@ Intellectual honesty requires examining why unaugmented \texttt{llm\_only} achie
 \centering
 \caption{Detailed diagnostic breakdown of the two failure cases governing the F1 disparity.}
 \label{tab:failure_case_breakdown}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{@{}l p{2.6cm} l X c c@{}}
-\toprule
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{|l|p{2.2cm}|l|X|c|c|}
+\hline
 \textbf{Scenario ID} & \textbf{Scenario Name} & \textbf{Mode} & \textbf{Predicted Techniques} & \textbf{TP/FP/FN} & \textbf{F1} \\
-\midrule
-\multirow{2}{*}{\texttt{v2-eval-020}} & \texttt{new-system-} & \texttt{llm\_only} & \texttt{T1543.003} & 1 / 0 / 0 & \textbf{1.00} \\
-    & \texttt{service} & \texttt{evidence\_aware} & \texttt{T1543.003, T1036, T1050} & 1 / 2 / 0 & 0.50 \\
-\midrule
-\multirow{2}{*}{\texttt{v2-eval-024}} & \texttt{unusual-} & \texttt{llm\_only} & \texttt{T1021.001} & 1 / 0 / 0 & \textbf{1.00} \\
-    & \texttt{outbound-rdp} & \texttt{evidence\_aware} & None (Fallback Triggered) & 0 / 0 / 1 & 0.00 \\
-\bottomrule
+\hline
+\multirow{2}{*}{\texttt{v2-eval-020}} & \multirow{2}{2.2cm}{\texttt{new-system-\allowbreak service}} & \texttt{llm\_only} & \texttt{T1543.003} & 1 / 0 / 0 & \textbf{1.00} \\ \cline{3-6}
+    & & \texttt{evidence\_aware} & \texttt{T1543.003, T1036, T1050} & 1 / 2 / 0 & 0.50 \\
+\hline
+\multirow{2}{*}{\texttt{v2-eval-024}} & \multirow{2}{2.2cm}{\texttt{unusual-\allowbreak outbound-rdp}} & \texttt{llm\_only} & \texttt{T1021.001} & 1 / 0 / 0 & \textbf{1.00} \\ \cline{3-6}
+    & & \texttt{evidence\_aware} & None (Fallback Triggered) & 0 / 0 / 1 & 0.00 \\
+\hline
 \end{tabularx}
 \end{table}
 
@@ -80,15 +87,17 @@ To evaluate retrieval without generation noise, we executed an isolated ablation
 \caption{Headless knowledge retrieval ablation results across 40 evaluation scenarios against 1,762 indexed security chunks.}
 \label{tab:retrieval_ablation_metrics}
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{@{}X c c c c@{}}
-\toprule
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|}
+\hline
 \textbf{Retrieval Configuration} & \textbf{Recall@1} & \textbf{Recall@5} & \textbf{MRR} & \textbf{Mean Latency (ms)} \\
-\midrule
+\hline
 \texttt{standard\_rag} (Unanchored Dense) & 22.5\% (9/40) & 40.0\% (16/40) & 0.2742 & 51.5 $\pm$ 4.8 \\
+\hline
 \texttt{evidence\_aware} (Entity-Anchored) & \textbf{90.0\%} (36/40) & \textbf{92.5\%} (37/40) & \textbf{0.9125} & 240.2 $\pm$ 18.6 \\
+\hline
 \texttt{hashing} (Lexical 2-Gram Baseline) & \textbf{92.5\%} (37/40) & \textbf{92.5\%} (37/40) & \textbf{0.9250} & \textbf{38.9} $\pm$ 3.2 \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -115,32 +124,40 @@ The deterministic \texttt{Token Hashing} baseline achieved 92.5\% Recall@1 in ju
 
 \section{System Latency Dissection: Retrieval vs Autoregressive Generation}
 \label{sec:latency_dissection}
-Temporal profiling divides total wall-clock time into retrieval and generation phases (Table \ref{tab:latency_comparison} and Figure \ref{fig:latency_deconstruction_eval}).
+Temporal profiling divides total wall-clock time into retrieval and generation phases (Table \ref{tab:latency_comparison} and Figures \ref{fig:retrieval_latency_eval}--\ref{fig:latency_deconstruction_eval}).
 
 \begin{table}[!htbp]
 \centering
 \caption{System latency deconstruction: Retrieval latency vs End-to-End Triage latency.}
 \label{tab:latency_comparison}
 \small
-\begin{tabularx}{\textwidth}{@{}l c c c@{}}
-\toprule
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{|X|c|c|c|}
+\hline
 \textbf{Operational Mode} & \textbf{Retrieval Latency} & \textbf{End-to-End Latency} & \textbf{Retrieval Time Fraction} \\
-\midrule
+\hline
 \texttt{llm\_only}        & N/A (0.0 ms)       & 24.0 $\pm$ 2.4 s  & 0.00\% \\
+\hline
 \texttt{standard\_rag}    & 51.5 $\pm$ 4.8 ms   & 51.6 $\pm$ 7.9 s  & 0.10\% \\
+\hline
 \texttt{evidence\_aware}  & 240.2 $\pm$ 18.6 ms & 50.5 $\pm$ 13.1 s & 0.48\% \\
+\hline
 \texttt{hashing} (Offline) & 38.9 $\pm$ 3.2 ms  & N/A (Offline)     & N/A \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
 \begin{figure}[!htbp]
 \centering
-\centerline{\includegraphics[width=1.04\textwidth]{figures/figure4_retrieval_latency.png}}\vspace{4pt}
-{\small (a) Isolated knowledge retrieval latency across 1,762 indexed security chunks (milliseconds).}\vspace{12pt}
-\centerline{\includegraphics[width=1.0\textwidth]{figures/figure3_end_to_end_latency.png}}\vspace{4pt}
-{\small (b) End-to-end incident triage execution time across 40 evaluation scenarios (seconds).}
-\caption{System latency deconstruction: retrieval overhead is negligible ($<0.5\%$ of wall time), with $>99.5\%$ of runtime driven by autoregressive token generation on host hardware.}
+\centerline{\includegraphics[width=1.04\textwidth]{figures/figure4_retrieval_latency.png}}
+\caption{Isolated knowledge retrieval latency across 1,762 indexed security chunks in Qdrant (milliseconds).}
+\label{fig:retrieval_latency_eval}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\centerline{\includegraphics[width=1.04\textwidth]{figures/figure3_end_to_end_latency.png}}
+\caption{End-to-end incident triage execution time across 40 evaluation scenarios (seconds), showing $>99.5\%$ of runtime driven by local autoregressive token generation.}
 \label{fig:latency_deconstruction_eval}
 \end{figure}
 
@@ -156,23 +173,32 @@ Table \ref{tab:category_performance_summary} details model performance across th
 \label{tab:category_performance_summary}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
-\begin{tabularx}{\textwidth}{@{}X c c c c@{}}
-\toprule
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|}
+\hline
 \textbf{Tactical Category} & \textbf{Scenarios ($N$)} & \textbf{\texttt{llm\_only} F1} & \textbf{\texttt{standard\_rag} F1} & \textbf{\texttt{evidence\_aware} F1} \\
-\midrule
+\hline
 Initial Access          & 4 & 1.0000 & 1.0000 & 1.0000 \\
+\hline
 Execution               & 4 & 1.0000 & 1.0000 & 1.0000 \\
+\hline
 Persistence              & 4 & 1.0000 & 1.0000 & 0.8750 \\
+\hline
 Privilege Escalation    & 4 & 1.0000 & 1.0000 & 1.0000 \\
+\hline
 Defense Evasion         & 4 & 0.8750 & 0.8750 & 0.8750 \\
+\hline
 Credential Access       & 4 & 1.0000 & 1.0000 & 1.0000 \\
+\hline
 Discovery               & 4 & 0.7500 & 0.7500 & 0.7500 \\
+\hline
 Lateral Movement        & 4 & 1.0000 & 1.0000 & 0.7500 \\
+\hline
 Collection \& Exfil     & 4 & 1.0000 & 1.0000 & 1.0000 \\
+\hline
 Benign Controls         & 4 & 0.7500 & 0.7500 & 0.7500 \\
-\midrule
+\hline
 \textbf{Macro Average}  & \textbf{40} & \textbf{0.9375} & \textbf{0.9375} & \textbf{0.9000} \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -191,17 +217,26 @@ Case 29 (\texttt{v2-eval-029}, \texttt{log4shell-\allowbreak jndi-rce}) contains
     \item \textbf{100\% True-Negative Abstention Rate:} Across all 39 non-CVE scenarios, RAG achieved 0\% false positives (39/39 correct abstentions), proving the system does not invent CVEs.
 \end{itemize}
 
+\begin{figure}[!htbp]
+\centering
+\centerline{\includegraphics[width=1.04\textwidth]{figures/figure7_cve_grounding.png}}
+\caption{Vulnerability grounding verification on Case 29 (Apache Log4Shell \texttt{CVE-2021-44228}), confirming RAG indispensability with 100\% non-CVE abstention.}
+\label{fig:cve_grounding_eval}
+\end{figure}
+
+\FloatBarrier
 \subsection{Benign Control Discrimination}
 \label{subsec:benign_controls}
-Scenarios 37--40 contain routine administrative events (Nessus scans, Windows Defender updates, database backups, SCCM installs). All modes achieved \textbf{75.0\% accuracy (3/4)}. Crucially, in Case 37 (Nessus), \texttt{evidence\_aware} used retrieved scanner signatures to downgrade severity from \texttt{HIGH} to \texttt{INFORMATIONAL}, preventing false escalation.
+Scenarios 37--40 evaluate false-alarm resistance across routine administrative telemetry: an authorized internal Nessus vulnerability scan (Case 37), a scheduled database NFS backup transfer (Case 38), a developer Git SSH clone (Case 39), and a signed Microsoft maintenance PowerShell update executed by \texttt{SYSTEM} (Case 40). While all three modes achieved the same aggregate non-escalation accuracy of \textbf{75.0\% (3/4)} against the false-alarm threshold ($\le\texttt{MEDIUM}$), they failed on \textbf{opposite telemetry patterns}:
+\begin{itemize}
+    \item \textbf{\texttt{llm\_only} (3/4 PASS, Failed Case 37):} Falsely escalated the authorized Nessus scan to \texttt{HIGH} without retrieving any scanner context (0 citations), while keeping Cases 38--40 contained (\texttt{MEDIUM}/\texttt{LOW}).
+    \item \textbf{\texttt{standard\_rag} and \texttt{evidence\_aware} (3/4 PASS, Failed Case 40):} Using retrieved documentation, both RAG modes downgraded Case 37 (Nessus) from \texttt{HIGH} to \texttt{MEDIUM} (PASS), backed by verified citations. Conversely, retrieving script-execution documentation (\texttt{T1059.001}) biased both RAG modes to falsely elevate the benign PowerShell update (Case 40) to \texttt{HIGH}, explaining the identical 75.0\% headline tie cleanly in Figure \ref{fig:grounding_and_controls_eval}.
+\end{itemize}
 
 \begin{figure}[!htbp]
 \centering
-\centerline{\includegraphics[width=1.04\textwidth]{figures/figure7_cve_grounding.png}}\vspace{4pt}
-{\small (a) Vulnerability grounding verification on Case 29 (Apache Log4Shell CVE-2021-44228).}\vspace{12pt}
-\centerline{\includegraphics[width=1.04\textwidth]{figures/figure6_benign_controls.png}}\vspace{4pt}
-{\small (b) Benign negative-control evaluation across routine enterprise administrative events (100\% abstention).}
-\caption{Real-world grounding verification: CVE attribution indispensability and benign background telemetry abstention.}
+\centerline{\includegraphics[width=1.04\textwidth]{figures/figure6_benign_controls.png}}
+\caption{Benign negative-control severity containment across routine administrative events (Cases 37--40), highlighting the divergent failure causes behind the genuine 3/4 (75.0\%) mode tie.}
 \label{fig:grounding_and_controls_eval}
 \end{figure}
 
@@ -213,12 +248,3 @@ Across all 40 scenarios evaluated under \texttt{evidence\_aware}, the assistant 
     \item Exactly \textbf{1 citation (2.7\%)} was trapped as invalid in Case 22 (\texttt{REF-T1547-\allowbreak REGISTRY}). The validation engine flagged the reference, appending a warning to limitations and blocking it from the UI.
 \end{itemize}
 \textit{Clarification:} Citation validity confirms that reference IDs match authentic retrieved chunks (syntactic grounding and forgery prevention); it does not constitute full mathematical entailment proof for every individual sentence.
-
-\section{Summary of Experimental Findings}
-\label{sec:ch7_summary}
-\begin{enumerate}
-    \item \textbf{Entity Anchoring Eliminates Semantic Drift:} Elevates Recall@1 from 22.5\% to 90.0\% (+67.5 pp) and MRR from 0.2742 to 0.9125 across 1,762 security chunks.
-    \item \textbf{Parametric Knowledge vs Distractors:} 8B LLMs maintain strong parametric ATT\&CK knowledge (F1 0.9028), but loose retrieval risks context distraction (F1 0.8611) unless aggressive filtering is applied.
-    \item \textbf{RAG is Essential for Vulnerability Intelligence:} Standalone LLMs fail completely on CVEs (0.0 F1), while RAG achieves 100\% grounding with zero false hallucinations.
-    \item \textbf{Sovereign Air-Gapped Feasibility:} Sub-second retrieval (240 ms) and 50-second triage confirm local AI triage is viable without cloud APIs.
-\end{enumerate}

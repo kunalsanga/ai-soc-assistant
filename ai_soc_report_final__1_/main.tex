@@ -48,17 +48,17 @@
 
 \begin{center}
 
-\vspace*{0.2cm}
+\vspace*{-0.2cm}
 
-\setstretch{2}
+\setstretch{1.85}
 {\huge \textbf{AI-Powered Security Operations Center (SOC) Assistant Using Large Language Models}}
 
-\vspace{0.5cm}
+\vspace{0.25cm}
 
-\setstretch{1.5}
+\setstretch{1.35}
 
 \textit{
-This Research report submitted to the Biju Patnaik University of Technology\\
+This PPD-II report submitted to the Biju Patnaik University of Technology\\
 for the partial fulfillment for the award of the degree of
 }
 
@@ -68,32 +68,22 @@ for the partial fulfillment for the award of the degree of
 
 \textbf{Computer Science and Engineering}
 
-\vspace{0.5cm}
+\vspace{0.25cm}
 
 \textit{by}
 
-\begin{center}
-\begin{minipage}{0.30\textwidth}
-    \centering
-    \textbf{Kunal Sanga}\\
-    {\small (\textit{Registration No.}: 2301341031)}
-\end{minipage}
-\hspace{0.2cm}
-\begin{minipage}{0.30\textwidth}
-    \centering
-    \textbf{Soumili Ghosh}\\
-    {\small (\textit{Registration No.}: 231341057)}
-\end{minipage}
-\hspace{0.2cm}
-\begin{minipage}{0.30\textwidth}
-    \centering
-    \textbf{Bivan Jena}\\
-    {\small (\textit{Registration No.}: 2301341021)}
-\end{minipage}
+\vspace{0.15cm}
 
-\end{center}
+{\setstretch{1.22}
+\textbf{Kunal Sanga}\\
+{\small (\textit{Registration No.}: 2301341031)}\\[7pt]
+\textbf{Soumili Ghosh}\\
+{\small (\textit{Registration No.}: 231341057)}\\[7pt]
+\textbf{Bivan Jena}\\
+{\small (\textit{Registration No.}: 2301341021)}\par
+}
 
-\vspace{0.5cm}
+\vspace{0.25cm}
 
 \textit{under the supervision of}
 
@@ -102,7 +92,7 @@ for the partial fulfillment for the award of the degree of
 Assistant Professor, Department of Computer Science and Engineering\\
 Silicon Institute of Technology, Sambalpur, Odisha
 
-\vspace{1cm}
+\vspace{0.4cm}
 
 % ------------------------------------------------
 % UNIVERSITY AND INSTITUTE LOGOS
@@ -110,14 +100,14 @@ Silicon Institute of Technology, Sambalpur, Odisha
 
 \begin{minipage}{0.30\textwidth}
     \centering
-    \includegraphics[scale=0.3]{figures/bput_logo.png}
+    \includegraphics[scale=0.28]{figures/bput_logo.png}
 \end{minipage}
 \begin{minipage}{0.30\textwidth}
     \centering
-    \includegraphics[scale=0.15]{figures/sitsbp_logo.png}
+    \includegraphics[scale=0.14]{figures/sitsbp_logo.png}
 \end{minipage}
 
-\vspace{1cm}
+\vspace{0.4cm}
 
 \textbf{
 DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING\\
@@ -132,13 +122,14 @@ DECEMBER 2026
 
 % Restore the original report margins for all subsequent pages
 \restoregeometry
+\setlength{\headwidth}{\textwidth}
 \setstretch{1.08}
 
 % ------------------------------------------------
 % CERTIFICATE
 % ------------------------------------------------
 
-\thispagestyle{empty}
+\thispagestyle{plain}
 
 \addcontentsline{toc}{chapter}{Certificate}
 
@@ -147,9 +138,10 @@ DECEMBER 2026
     \includegraphics[scale=0.1]{figures/sitsbp_logo.png}
 \end{minipage}
 \begin{minipage}{0.7\textwidth}
-    \textsf{Department of Computer Science and Engineering}\\
-    \textbf{Silicon Institute of Technology}\\
-    \textsf{Sambalpur-768200, Odisha, India}
+    \normalfont\rmfamily\bfseries
+    Department of Computer Science and Engineering\\
+    {\large Silicon Institute of Technology}\\
+    Sambalpur-768200, Odisha, India
 \end{minipage}
 
 \vspace{0.5cm}
@@ -168,7 +160,7 @@ DECEMBER 2026
 
 \justifying
 
-This is to certify that the work contained in the Report entitled
+This is to certify that the work contained in the PPD-II Report entitled
 \textbf{``AI-Powered Security Operations Center (SOC) Assistant Using Large Language Models''}, submitted by
 \textbf{Kunal Sanga} (Regd. No.: 2301341031), \textbf{Soumili Ghosh} (Regd. No.: 231341057), and \textbf{Bivan Jena} (Regd. No.: 2301341021) for the award of the degree
 of \textbf{Bachelor of Technology} to the
@@ -176,7 +168,7 @@ of \textbf{Bachelor of Technology} to the
 is a record of bonafide research work carried out by them under my direct
 supervision and guidance.
 
-I consider that the Report has reached the standards and fulfills the statutory requirements relating to the nature of the degree. The contents embodied in the report have not been submitted for the award of any other degree or diploma in this or any other university.
+I consider that the PPD-II Report has reached the standards and fulfills the statutory requirements relating to the nature of the degree. The contents embodied in the PPD-II Report have not been submitted for the award of any other degree or diploma in this or any other university.
 
 \vspace{0.8cm}
 
@@ -198,6 +190,7 @@ I consider that the Report has reached the standards and fulfills the statutory 
     \begin{flushright}
     \textbf{Mr. Umashankar Ghugar}\\
     Head of the Department\\
+    Associate Professor\\
     Department of CSE, SIT Sambalpur
     \end{flushright}
 \end{minipage}
@@ -217,13 +210,13 @@ I certify that:
 
 \begin{enumerate}[label=(\alph*)]
 
-    \item The work contained in the Report is original and has been done by myself under the supervision of my supervisors.
+    \item The work contained in the PPD-II Report is original and has been done by myself under the supervision of my supervisors.
 
-    \item The report has not been submitted to any other Institute for any degree or diploma.
+    \item The PPD-II Report has not been submitted to any other Institute for any degree or diploma.
 
     \item I have conformed to the norms and guidelines given in the Ethical Code of Conduct of the University.
 
-    \item Whenever I have used materials (data, theoretical analysis, and text) from other sources, I have given due credit to them by citing them in the text of the Report and giving their details in the references.
+    \item Whenever I have used materials (data, theoretical analysis, and text) from other sources, I have given due credit to them by citing them in the text of the PPD-II Report and giving their details in the references.
     
     \item Whenever I have quoted written materials from other sources, due credit is given to the sources by citing them.
 
@@ -256,16 +249,16 @@ Bivan Jena (2301341021)
 
 \justifying
 
-I would like to express my profound gratitude to the ones who have significantly contributed to the completion of this Report.
+I would like to express my profound gratitude to the ones who have significantly contributed to the completion of this PPD-II Report.
 
 Foremost, I would like to express my sincere gratitude to my Supervisor,
 Ms Alka Dash, Assistant Professor, Department of Computer Science and
 Engineering, SIT, Sambalpur for providing me with intellectual guidance,
 sensible and timely advice, continuous support and motivation throughout
-my B.Tech. project work.
+my PPD-II Report.
 
 Her invaluable comments, suggestions and motivation encouraged me from
-the beginning until the completion of my B.Tech. project work. We are
+the beginning until the completion of my PPD-II Report. We are
 fortunate enough to receive valuable inputs whenever we needed them,
 for which we are truly thankful to our esteemed supervisor.
 
@@ -355,23 +348,21 @@ Security Operations Center (SOC), Large Language Models (LLMs), Retrieval-Augmen
 \setlength{\parindent}{1.2em}
 
 \pagestyle{fancy}
+\setlength{\headwidth}{\textwidth}
 \fancyhf{}
 
-% Extend header and footer lines beyond text margins
-\fancyhfoffset[L,R]{0.5in}
-
-% Page number at bottom centre
+% Page number at bottom middle, no header/footer horizontal rules
 \fancyfoot[C]{\thepage}
 
-% Horizontal lines
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
+% Remove upper and lower horizontal lines on all pages
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
 % Same formatting for chapter-opening pages
 \fancypagestyle{plain}{
     \fancyhf{}
     \fancyfoot[C]{\thepage}
-    \renewcommand{\headrulewidth}{0.4pt}
-    \renewcommand{\footrulewidth}{0.4pt}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
 }
 
 % ------------------------------------------------
@@ -411,8 +402,83 @@ Security Operations Center (SOC), Large Language Models (LLMs), Retrieval-Augmen
 \renewcommand{\baselinestretch}{1}
 \normalsize
 
-\bibliographystyle{IEEEtran}
-\bibliography{references}
+\begin{thebibliography}{12}
+\providecommand{\url}[1]{#1}
+\csname url@samestyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
+\providecommand{\BIBentryALTinterwordstretchfactor}{4}
+\providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand{\BIBdecl}{\relax}
+\BIBdecl
+
+\bibitem{wazuh_siem_xdr}
+Wazuh Inc., ``Wazuh: The open source security platform for threat detection,
+  incident response and compliance,'' \url{https://documentation.wazuh.com/},
+  2024.
+
+\bibitem{sensors2025wazuhcopilot}
+H.~Al-Mohannadi, S.~Al-Kuwari, I.~Ullah, and F.~Khan, ``Enhancing security
+  operations center: {Wazuh} security event response with
+  retrieval-augmented-generation-driven copilot,'' \emph{Sensors}, vol.~25,
+  no.~3, pp. 812--835, 2025.
+
+\bibitem{ferrag2024generativeai}
+M.~A. Ferrag, N.~Tihanyi, and M.~Debbah, ``Generative {AI} and large language
+  models for cyber security: All insights you need,'' \emph{IEEE Access},
+  vol.~12, pp. 29\,188--29\,220, 2024.
+
+\bibitem{tarek2024cve}
+A.~Tarek and S.~Eltoweissy, ``Automated vulnerability attribution and threat
+  intelligence extraction using grounded language models,'' \emph{Journal of
+  Cybersecurity and Privacy}, vol.~4, no.~2, pp. 315--336, 2024.
+
+\bibitem{qwen2024technical}
+{Qwen Team}, ``Qwen2.5 technical report: Foundation and chat models for coding,
+  mathematics, and general tasks,'' arXiv preprint arXiv:2412.15115, 2024.
+
+\bibitem{sarker2023soc}
+I.~H. Sarker, ``Machine learning for intelligent {SOC} operations: Data-driven
+  threat detection and incident response,'' \emph{Computers \& Security}, vol.
+  128, p. 103138, 2023.
+
+\bibitem{albert2023copilot}
+C.~Albert, M.~Jones, and D.~Smith, ``Evaluating large language model assistants
+  for tier-1 security operations triage,'' in \emph{IEEE International
+  Conference on Cyber Security and Resilience (CSR)}, 2023, pp. 142--149.
+
+\bibitem{lewis2020rag}
+P.~Lewis, E.~Perez, A.~Piktus, F.~Petroni, V.~Karpukhin, N.~Goyal,
+  H.~K{\"u}ttler, M.~Lewis, W.~tau Yih, T.~Rockt{\"a}schel, S.~Riedel, and
+  D.~Kiela, ``Retrieval-augmented generation for knowledge-intensive {NLP}
+  tasks,'' in \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, vol.~33, 2020, pp. 9459--9474.
+
+\bibitem{reimers2019sentencebert}
+N.~Reimers and I.~Gurevych, ``Sentence-{BERT}: Sentence embeddings using
+  siamese {BERT}-networks,'' \emph{arXiv preprint arXiv:1908.10084}, 2019.
+
+\bibitem{malkov2018hnsw}
+Y.~A. Malkov and D.~A. Yashunin, ``Efficient and robust approximate nearest
+  neighbor search using hierarchical navigable small world graphs,'' \emph{IEEE
+  Transactions on Pattern Analysis and Machine Intelligence}, vol.~42, no.~4,
+  pp. 824--836, 2018.
+
+\bibitem{vaswani2017attention}
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N. Gomez,
+  {\L}.~Kaiser, and I.~Polosukhin, ``Attention is all you need,'' in
+  \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30,
+  2017, pp. 5998--6008.
+
+\bibitem{nist_sp800_61}
+P.~Cichonski, T.~Millar, T.~Grance, and K.~Scarfone, ``Computer security
+  incident handling guide: Special publication 800-61 revision 2,'' National
+  Institute of Standards and Technology, Tech. Rep., 2012.
+
+\end{thebibliography}
 
 % ------------------------------------------------
 % END DOCUMENT

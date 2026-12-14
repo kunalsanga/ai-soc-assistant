@@ -44,38 +44,38 @@ In cybersecurity, RAG enables an LLM to reference up-to-date threat catalogs (su
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{0.96\textwidth}{!}{%
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  box/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=4pt, thick, align=center, font=\footnotesize, text width=2.8cm, minimum height=1.3cm, inner sep=5pt},
-  rag/.style={rectangle, draw=purple!70!black, fill=purple!5, rounded corners=4pt, thick, align=center, font=\footnotesize, text width=2.8cm, minimum height=1.3cm, inner sep=5pt},
-  arrow/.style={-{Stealth[length=6pt, width=4pt]}, very thick, draw=black!75},
-  lbl/.style={font=\scriptsize\bfseries\sffamily, above=3pt}
+  box/.style={rectangle, draw=black!85, fill=black!3, rounded corners=2pt, line width=0.8pt, align=center, font=\small\rmfamily, text width=3.1cm, minimum height=1.35cm, inner sep=5pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  rag/.style={rectangle, draw=black!85, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\small\rmfamily, text width=3.1cm, minimum height=1.35cm, inner sep=5pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  arrow/.style={-{Stealth[length=6.5pt, width=4.5pt]}, line width=0.9pt, draw=black!85},
+  lbl/.style={font=\footnotesize\bfseries\rmfamily, above=4pt}
 ]
-  % Top Row (Left to Right)
+  % Top Row (Left to Right, 3.0cm open channel between boxes)
   \node[box] (alert) at (0, 0) {Raw Security\\Alert (JSON)};
-  \node[box] (embed) at (4.6, 0) {Dense Vector\\Embedding ($\vec{v} \in \mathbb{R}^{384}$)};
-  \node[rag] (qdrant) at (9.2, 0) {Vector Store\\(Qdrant Cosine Top-$k$)};
+  \node[box] (embed) at (6.4, 0) {Dense Vector\\Encoder ($\mathbf{v} \in \mathbb{R}^{384}$)};
+  \node[rag] (qdrant) at (12.8, 0) {Vector Store\\(Qdrant Top-$k$)};
 
   % Bottom Row (Right to Left)
-  \node[rag] (chunks) at (9.2, -2.2) {Retrieved Chunks\\(Top-5 Evidence)};
-  \node[box] (prompt) at (4.6, -2.2) {Context-Injected\\LLM Prompt};
-  \node[box] (llm) at (0, -2.2) {Local LLM\\(Qwen3:8B)};
+  \node[rag] (chunks) at (12.8, -2.9) {Retrieved\\Context Chunks};
+  \node[box] (prompt) at (6.4, -2.9) {Augmented\\LLM Prompt};
+  \node[box] (llm) at (0, -2.9) {Local LLM\\(Qwen3:8B)};
 
-  % Connectors
+  % Connectors centered in wide 3.0cm channels
   \draw[arrow] (alert.east) -- (embed.west);
-  \node[lbl, color=blue!80!black] at ($(alert.east)!0.5!(embed.west)$) {Raw Text};
+  \node[lbl] at ($(alert.east)!0.5!(embed.west)$) {Alert JSON};
 
   \draw[arrow] (embed.east) -- (qdrant.west);
-  \node[lbl, color=blue!80!black] at ($(embed.east)!0.5!(qdrant.west)$) {Query $\vec{v}$};
+  \node[lbl] at ($(embed.east)!0.5!(qdrant.west)$) {Query $\mathbf{v}_q$};
 
   \draw[arrow] (qdrant.south) -- (chunks.north);
-  \node[font=\scriptsize\bfseries\sffamily\color{purple!80!black}, right=4pt] at ($(qdrant.south)!0.5!(chunks.north)$) {Cosine Rank};
+  \node[font=\footnotesize\bfseries\rmfamily, right=6pt] at ($(qdrant.south)!0.5!(chunks.north)$) {Cosine Rank};
 
   \draw[arrow] (chunks.west) -- (prompt.east);
-  \node[lbl, color=purple!80!black] at ($(chunks.west)!0.5!(prompt.east)$) {Evidence Chunks};
+  \node[lbl] at ($(chunks.west)!0.5!(prompt.east)$) {Evidence};
 
   \draw[arrow] (prompt.west) -- (llm.east);
-  \node[lbl, color=blue!80!black] at ($(prompt.west)!0.5!(llm.east)$) {Inference};
+  \node[lbl] at ($(prompt.west)!0.5!(llm.east)$) {Inference};
 \end{tikzpicture}%
 }
 \caption{Conventional Unanchored Dense RAG pipeline for security telemetry, vulnerable to semantic drift.}
@@ -107,18 +107,24 @@ While SERC \cite{sensors2025wazuhcopilot} demonstrates the potential of RAG-assi
 \caption{Comparative analysis: Traditional SOC, Cloud Copilots, Base Paper (SERC), and Sovereign Assistant.}
 \label{tab:lit_comparison}
 \small
-\begin{tabularx}{\textwidth}{@{}l p{3.2cm} p{3.2cm} X@{}}
-\toprule
+\begin{tabularx}{\textwidth}{|l|p{3.0cm}|p{3.0cm}|X|}
+\hline
 \textbf{Dimension} & \textbf{Cloud Copilots} & \textbf{Wazuh SERC \cite{sensors2025wazuhcopilot}} & \textbf{Proposed Sovereign Assistant} \\
-\midrule
+\hline
 \textbf{Execution} & Third-Party Cloud API & Cloud / Hybrid LLM & \textbf{100\% Sovereign On-Premise (Local)} \\
+\hline
 \textbf{Data Egress} & High Risk (External) & Moderate Risk & \textbf{Zero Egress (Air-gapped capable)} \\
+\hline
 \textbf{Retrieval} & Generic Dense RAG & Multi-Collection Dense & \textbf{Entity-Anchored Dual Retrieval} \\
+\hline
 \textbf{Recall@1} & Unmeasured in logs & $\approx 20\text{--}30\%$ (Drift) & \textbf{90.0\% (Verified +67.5 pp leap)} \\
+\hline
 \textbf{Governance} & None (Trust LLM) & Static Prompting & \textbf{Automated Citation Engine (97.3\%)} \\
+\hline
 \textbf{CVE Grounding} & Unreliable hallucinations & Qualitative Playbooks & \textbf{Empirical Log4Shell (1.00 F1)} \\
+\hline
 \textbf{Testing} & Black-box evaluation & Qualitative cases & \textbf{264 Automated Tests + Audited Runs} \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 

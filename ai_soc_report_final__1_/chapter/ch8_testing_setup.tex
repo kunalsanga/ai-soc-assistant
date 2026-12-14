@@ -9,7 +9,7 @@ High-reliability engineering in cybersecurity requires exhaustive verification. 
 \section{Multi-Tier Verification Philosophy}
 \label{sec:verification_philosophy}
 The verification architecture of the SOC Assistant is structured across four testing tiers:
-\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\begin{enumerate}[itemsep=0pt,topsep=1pt]
     \item \textbf{Tier 1: Backend Unit Testing:} Component-level verification via \texttt{pytest}, validating context extraction, query construction, knowledge ingestion, LLM client parsing, and citation verification.
     \item \textbf{Tier 2: Frontend Automated Testing:} Component and state testing via \texttt{Vitest} and \texttt{React Testing Library}, validating SSE streaming, UI interactions, and D3.js force-directed canvas rendering.
     \item \textbf{Tier 3: Database Migration Testing:} Verification of Alembic schema migrations and test fixture rollbacks, guaranteeing zero data contamination between development records and benchmark evaluation runs.
@@ -19,33 +19,35 @@ The verification architecture of the SOC Assistant is structured across four tes
 \section{Automated Software Verification Suites}
 \label{sec:backend_test_suite}
 The software architecture is continuously validated by an automated battery of \textbf{264 tests} (Table \ref{tab:automated_test_distribution}):
-\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\begin{enumerate}[itemsep=0pt,topsep=1pt]
     \item \textbf{Backend Test Suite (232 tests):} Validates triage orchestration, deterministic regex context extraction, categorized query compilation, STIX 2.1 ingestion, Qdrant vector serialization, and PostgreSQL ORM transactions in 56.79 seconds.
     \item \textbf{Frontend Test Suite (32 tests):} Validates real-time SSE token streaming, Markdown formatting, interactive D3.js force-directed graph rendering, and responsive UI state in 7.97 seconds.
 \end{enumerate}
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Continuous automated test suite verification coverage (264 total tests).}
 \label{tab:automated_test_distribution}
-\small
-\begin{tabularx}{\textwidth}{@{}l l c X@{}}
-\toprule
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{|l|l|c|X|}
+\hline
 \textbf{Subsystem} & \textbf{Test Module} & \textbf{Tests} & \textbf{Primary Verification Scope} \\
-\midrule
+\hline
 \multirow{5}{*}{\textbf{Backend (pytest)}}
-    & \texttt{test\_triage.py} & 38 & Triage lifecycle, tri-mode branching, scoring logic. \\
-    & \texttt{test\_context\_extractor.py} & 28 & Observable mining, event parsing, tactic taxonomy. \\
-    & \texttt{test\_query\_builder.py} & 24 & Payload filter construction and query tokenization. \\
-    & \texttt{test\_knowledge\_ingestor.py} & 32 & STIX 2.1 parsing, NVD chunking, Qdrant payload serialization. \\
+    & \texttt{test\_triage.py} & 38 & Triage lifecycle, tri-mode branching, scoring logic. \\ \cline{2-4}
+    & \texttt{test\_context\_extractor.py} & 28 & Observable mining, event parsing, tactic taxonomy. \\ \cline{2-4}
+    & \texttt{test\_query\_builder.py} & 24 & Payload filter construction and query tokenization. \\ \cline{2-4}
+    & \texttt{test\_knowledge\_ingestor.py} & 32 & STIX 2.1 parsing, NVD chunking, Qdrant payload serialization. \\ \cline{2-4}
     & Core Services \& DB Models & 110 & Streaming parser, citation validator, ORM persistence, API routes. \\
-\midrule
+\hline
 \multirow{2}{*}{\textbf{Frontend (Vitest)}}
-    & \texttt{AlertList \& TriageView} & 18 & Pagination, real-time SSE token stream assembly, caching. \\
+    & \texttt{AlertList \& TriageView} & 18 & Pagination, real-time SSE token stream assembly, caching. \\ \cline{2-4}
     & \texttt{EntityGraph \& Checklist} & 14 & D3 force simulation layout, node interactions, mitigation export. \\
-\midrule
+\hline
 \textbf{Total Test Battery} & \textbf{264 Tests} & \textbf{264} & \textbf{100\% Pass Rate (56.79s backend + 7.97s frontend)} \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -82,22 +84,22 @@ We conducted a formal security threat assessment based on the \textbf{STRIDE} me
 \caption{STRIDE threat modeling matrix and implemented architectural defenses.}
 \label{tab:stride_matrix}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}l p{3.2cm} X@{}}
-\toprule
+\begin{tabularx}{\textwidth}{|l|p{3.2cm}|X|}
+\hline
 \textbf{STRIDE Category} & \textbf{Identified Threat} & \textbf{Architectural Countermeasure Implemented} \\
-\midrule
+\hline
 \textbf{Spoofing} & Spoofed Wazuh Manager webhooks. & HMAC SHA-256 webhook signature verification and mutual TLS (mTLS). \\
-\midrule
+\hline
 \textbf{Tampering} & Prompt injection in raw log messages. & Strict Pydantic JSON schema; logs enclosed in non-executable delimiter blocks. \\
-\midrule
+\hline
 \textbf{Repudiation} & Denied triage recommendation actions. & Append-only PostgreSQL audit trail recording analyst ID, timestamp, and decision. \\
-\midrule
+\hline
 \textbf{Information Disclosure} & Exfiltration of internal topology. & \textbf{Air-Gapped Sovereign Posture:} 100\% local execution via Ollama and Qdrant. \\
-\midrule
+\hline
 \textbf{Denial of Service} & Volumetric alert flooding local GPU. & Rate-limiting queue on FastAPI ingestion; asynchronous prioritization worker pool. \\
-\midrule
+\hline
 \textbf{Elevation of Privilege} & Hallucinated destructive command. & \textbf{Non-Destructive Advisory Posture:} Read-only advisory; automated actions barred. \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -108,7 +110,3 @@ Adversaries aware of AI triage systems may inject instructions into log payloads
 \subsection{Data Sovereignty and Zero Cloud Egress}
 \label{subsec:data_sovereignty}
 Enterprise security logs contain proprietary IP addresses, hostnames, usernames, and vulnerability identifiers. Exfiltrating this telemetry violates GDPR, HIPAA, and India's Digital Personal Data Protection (DPDP) Act 2023. The SOC Assistant guarantees complete data sovereignty: all components---FastAPI, Qdrant, PostgreSQL, and Ollama Qwen3:8B---operate strictly on localhost or isolated Docker networks with zero external Internet dependencies, enabling deployment inside air-gapped critical infrastructure.
-
-\section{Summary}
-\label{sec:ch8_summary}
-The verification framework ensures high operational reliability through 264 automated tests (100\% pass rate), 6 regression tests guaranteeing database isolation, and a comprehensive STRIDE threat model enforcing air-gapped sovereignty and prompt injection defense.

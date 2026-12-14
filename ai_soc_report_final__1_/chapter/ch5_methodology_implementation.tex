@@ -11,82 +11,79 @@ The core methodology transforms raw security telemetry into a validated, actiona
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{0.96\textwidth}{!}{%
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
     stage/.style={
-        rectangle, rounded corners=5pt, draw=teal!70!black, top color=teal!10, bottom color=teal!5,
-        very thick, text width=2.6cm, minimum height=1.25cm, align=center, font=\footnotesize\sffamily,
-        drop shadow={opacity=0.10, shadow xshift=1pt, shadow yshift=-1pt},
+        rectangle, rounded corners=2pt, draw=black!85, fill=black!3,
+        line width=0.8pt, text width=2.9cm, minimum height=1.35cm, align=center, font=\footnotesize\rmfamily,
         execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}
     },
     retrieval/.style={
-        rectangle, rounded corners=5pt, draw=blue!70!black, top color=blue!10, bottom color=blue!5,
-        very thick, text width=2.6cm, minimum height=1.25cm, align=center, font=\footnotesize\sffamily,
-        drop shadow={opacity=0.10, shadow xshift=1pt, shadow yshift=-1pt},
+        rectangle, rounded corners=2pt, draw=black!85, fill=white,
+        line width=0.8pt, text width=2.9cm, minimum height=1.35cm, align=center, font=\footnotesize\rmfamily,
         execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}
     },
     reasoning/.style={
-        rectangle, rounded corners=5pt, draw=purple!70!black, top color=purple!10, bottom color=purple!5,
-        very thick, text width=2.6cm, minimum height=1.25cm, align=center, font=\footnotesize\sffamily,
-        drop shadow={opacity=0.10, shadow xshift=1pt, shadow yshift=-1pt},
+        rectangle, rounded corners=2pt, draw=black!85, fill=black!5,
+        line width=0.8pt, text width=2.9cm, minimum height=1.35cm, align=center, font=\footnotesize\rmfamily,
         execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}
     },
-    arrow/.style={-{Stealth[length=6.5pt, width=4.5pt]}, very thick, draw=black!75},
-    lbl/.style={font=\scriptsize\bfseries\sffamily, above=3pt}
+    arrow/.style={-{Stealth[length=6.5pt, width=4.5pt]}, line width=0.9pt, draw=black!85},
+    lbl/.style={font=\footnotesize\bfseries\rmfamily, above=4pt}
 ]
 
-    % Row 1: Telemetry Ingestion (Left to Right)
+    % Row 1: Telemetry Ingestion (Left to Right, 3.1cm open gap)
     \node[stage] (s1) at (0, 0) {\textbf{1. Ingestion \& Schema}\\[2pt]\scriptsize Log Normalization};
-    \node[stage] (s2) at (5.2, 0) {\textbf{2. Observable Mining}\\[2pt]\scriptsize Context Extractor};
-    \node[stage] (s3) at (10.4, 0) {\textbf{3. Query Formulation}\\[2pt]\scriptsize Search Payload};
+    \node[stage] (s2) at (6.2, 0) {\textbf{2. Observable Mining}\\[2pt]\scriptsize Context Extractor};
+    \node[stage] (s3) at (12.4, 0) {\textbf{3. Query Formulation}\\[2pt]\scriptsize Search Payload};
 
     % Row 2: Dual Knowledge Retrieval (Right to Left)
-    \node[retrieval] (s4) at (10.4, -3.0) {\textbf{4. Dual-Pass Retrieval}\\[2pt]\scriptsize Bitset + HNSW};
-    \node[retrieval] (s5) at (5.2, -3.0) {\textbf{5. Evidence Grounding}\\[2pt]\scriptsize Score Ranking};
-    \node[retrieval] (s6) at (0, -3.0) {\textbf{6. Prompt Formulation}\\[2pt]\scriptsize Anti-Injection};
+    \node[retrieval] (s4) at (12.4, -3.2) {\textbf{4. Dual-Pass Retrieval}\\[2pt]\scriptsize Bitset + HNSW};
+    \node[retrieval] (s5) at (6.2, -3.2) {\textbf{5. Evidence Grounding}\\[2pt]\scriptsize Score Ranking};
+    \node[retrieval] (s6) at (0, -3.2) {\textbf{6. Prompt Formulation}\\[2pt]\scriptsize Anti-Injection};
 
     % Row 3: Sovereign Inference & Governance (Left to Right)
-    \node[reasoning] (s7) at (0, -6.0) {\textbf{7. Sovereign LLM}\\[2pt]\scriptsize Qwen3:8B ($T=0$)};
-    \node[reasoning] (s8) at (5.2, -6.0) {\textbf{8. Citation Validation}\\[2pt]\scriptsize Reference Audit};
-    \node[reasoning] (s9) at (10.4, -6.0) {\textbf{9. Persistence \& Trace}\\[2pt]\scriptsize PostgreSQL \& SSE};
+    \node[reasoning] (s7) at (0, -6.4) {\textbf{7. Sovereign LLM}\\[2pt]\scriptsize Qwen3:8B ($T=0$)};
+    \node[reasoning] (s8) at (6.2, -6.4) {\textbf{8. Citation Validation}\\[2pt]\scriptsize Reference Audit};
+    \node[reasoning] (s9) at (12.4, -6.4) {\textbf{9. Persistence \& Trace}\\[2pt]\scriptsize PostgreSQL \& SSE};
 
-    % Horizontal Connectors with generous margins (>5mm clearance on both sides)
+    % Horizontal Connectors centered in 3.1cm wide gaps
     \draw[arrow] (s1.east) -- (s2.west);
-    \node[lbl, color=teal!85!black] at ($(s1.east)!0.5!(s2.west)$) {Alert JSON};
+    \node[lbl] at ($(s1.east)!0.5!(s2.west)$) {Alert JSON};
 
     \draw[arrow] (s2.east) -- (s3.west);
-    \node[lbl, color=teal!85!black] at ($(s2.east)!0.5!(s3.west)$) {IoC Set};
+    \node[lbl] at ($(s2.east)!0.5!(s3.west)$) {IoC Set};
 
     \draw[arrow] (s4.west) -- (s5.east);
-    \node[lbl, color=blue!85!black] at ($(s4.west)!0.5!(s5.east)$) {Candidates};
+    \node[lbl] at ($(s4.west)!0.5!(s5.east)$) {Candidates};
 
     \draw[arrow] (s5.west) -- (s6.east);
-    \node[lbl, color=blue!85!black] at ($(s5.west)!0.5!(s6.east)$) {Top Chunks};
+    \node[lbl] at ($(s5.west)!0.5!(s6.east)$) {Top Chunks};
 
     \draw[arrow] (s7.east) -- (s8.west);
-    \node[lbl, color=purple!85!black] at ($(s7.east)!0.5!(s8.west)$) {Advisory};
+    \node[lbl] at ($(s7.east)!0.5!(s8.west)$) {Advisory};
 
     \draw[arrow] (s8.east) -- (s9.west);
-    \node[lbl, color=purple!85!black] at ($(s8.east)!0.5!(s9.west)$) {Audit Trace};
+    \node[lbl] at ($(s8.east)!0.5!(s9.west)$) {Audit Trace};
 
-    % Vertical Connectors with pill badges centered in open gap
+    % Vertical Connectors with clean centered labels
     \draw[arrow] (s3.south) -- (s4.north);
-    \node[font=\scriptsize\bfseries\sffamily\color{blue!90!black}, fill=white, draw=blue!40, rounded corners=2pt, inner sep=2pt] at ($(s3.south)!0.5!(s4.north)$) {Search Payload};
+    \node[font=\scriptsize\bfseries\rmfamily, fill=white, draw=black!50, rounded corners=1pt, inner sep=2.5pt] at ($(s3.south)!0.38!(s4.north)$) {Search Payload};
 
     \draw[arrow] (s6.south) -- (s7.north);
-    \node[font=\scriptsize\bfseries\sffamily\color{purple!90!black}, fill=white, draw=purple!40, rounded corners=2pt, inner sep=2pt] at ($(s6.south)!0.5!(s7.north)$) {Prompt Context};
+    \node[font=\scriptsize\bfseries\rmfamily, fill=white, draw=black!50, rounded corners=1pt, inner sep=2.5pt] at ($(s6.south)!0.38!(s7.north)$) {Prompt Context};
 
-    % Layer Background Bounding Boxes (inner ysep=6pt leaves 1.6cm open gap between rows)
+    % Layer Background Bounding Boxes
     \begin{scope}[on background layer]
-        \node[fill=teal!4, draw=teal!35, rounded corners=6pt, fit=(s1) (s3), inner xsep=8pt, inner ysep=8pt] (layer1) {};
-        \node[fill=blue!4, draw=blue!35, rounded corners=6pt, fit=(s6) (s4), inner xsep=8pt, inner ysep=8pt] (layer2) {};
-        \node[fill=purple!4, draw=purple!35, rounded corners=6pt, fit=(s7) (s9), inner xsep=8pt, inner ysep=8pt] (layer3) {};
+        \node[fill=white, draw=black!55, dashed, rounded corners=2pt, fit=(s1) (s3), inner xsep=10pt, inner ysep=10pt] (layer1) {};
+        \node[fill=white, draw=black!55, dashed, rounded corners=2pt, fit=(s6) (s4), inner xsep=10pt, inner ysep=10pt] (layer2) {};
+        \node[fill=white, draw=black!55, dashed, rounded corners=2pt, fit=(s7) (s9), inner xsep=10pt, inner ysep=10pt] (layer3) {};
     \end{scope}
 
-    % Clean Layer Header Badges
-    \node[font=\tiny\bfseries\sffamily\color{teal!80!black}, fill=white, draw=teal!35, rounded corners=3pt, inner sep=2.5pt] at (layer1.north) {LAYER 1: TELEMETRY INGESTION \& PREPROCESSING};
-    \node[font=\tiny\bfseries\sffamily\color{blue!80!black}, fill=white, draw=blue!35, rounded corners=3pt, inner sep=2.5pt] at (layer2.north) {LAYER 2: ENTITY-ANCHORED DUAL KNOWLEDGE RETRIEVAL};
-    \node[font=\tiny\bfseries\sffamily\color{purple!80!black}, fill=white, draw=purple!35, rounded corners=3pt, inner sep=2.5pt] at (layer3.north) {LAYER 3: SOVEREIGN REASONING, CITATION GOVERNANCE \& PERSISTENCE};
+    % Clean Layer Header Labels
+    \node[font=\scriptsize\bfseries\rmfamily, fill=white, draw=black!55, rounded corners=1pt, inner sep=2.5pt] at (layer1.north) {STAGE GROUP I: TELEMETRY INGESTION \& PREPROCESSING};
+    \node[font=\scriptsize\bfseries\rmfamily, fill=white, draw=black!55, rounded corners=1pt, inner sep=2.5pt] at (layer2.north) {STAGE GROUP II: ENTITY-ANCHORED DUAL KNOWLEDGE RETRIEVAL};
+    \node[font=\scriptsize\bfseries\rmfamily, fill=white, draw=black!55, rounded corners=1pt, inner sep=2.5pt] at (layer3.north) {STAGE GROUP III: SOVEREIGN REASONING, CITATION GOVERNANCE \& PERSISTENCE};
 
 \end{tikzpicture}%
 }

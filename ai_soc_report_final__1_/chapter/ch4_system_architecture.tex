@@ -35,22 +35,30 @@ Designing an on-premise AI-assisted SOC platform requires balancing continuous s
 \caption{System requirements and operational constraints.}
 \label{tab:system_requirements}
 \small
-\begin{tabularx}{\textwidth}{@{}l p{4.0cm} X@{}}
-\toprule
+\begin{tabularx}{\textwidth}{|l|p{3.8cm}|X|}
+\hline
 \textbf{Category} & \textbf{Requirement Name} & \textbf{Operational Implementation Specification} \\
-\midrule
+\hline
 \textbf{FR-01} & Telemetry Normalization & Parse Wazuh JSON into \texttt{NormalizedSecurityAlert} schema. \\
+\hline
 \textbf{FR-02} & Entity Extraction & Deterministic regex extraction of IPs, ports, users, MITRE IDs. \\
+\hline
 \textbf{FR-03} & Hybrid Vector Search & Qdrant HNSW cosine similarity combined with payload filters. \\
+\hline
 \textbf{FR-04} & Tri-Mode Orchestration & Switchable execution: LLM-Only, Standard RAG, Evidence-Aware. \\
+\hline
 \textbf{FR-05} & Citation Governance & Automated validation verifying citation IDs exist in retrieved set. \\
+\hline
 \textbf{FR-06} & Real-time Trace Streaming & SSE stream emitting JSON trace events for all pipeline stages. \\
-\midrule
+\hline
 \textbf{NFR-01} & Zero Cloud Egress & Fully local execution: Ollama (\texttt{qwen3:8b}), local Qdrant, local Postgres. \\
+\hline
 \textbf{NFR-02} & Search Latency & Sub-second vector search: Mean retrieval latency $< 250\text{ ms}$. \\
+\hline
 \textbf{NFR-03} & Schema Versioning & Alembic migration (\texttt{c01\_datasource}) isolating alert sources. \\
+\hline
 \textbf{NFR-04} & Software Reliability & Comprehensive test suite: 264 automated software tests passing. \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -58,11 +66,11 @@ Designing an on-premise AI-assisted SOC platform requires balancing continuous s
 \label{sec:hardware_environment}
 The platform operates efficiently within standard enterprise on-premise computing envelopes:
 \begin{itemize}[itemsep=1pt,topsep=2pt]
-  \item \textbf{Processor (CPU):} Multi-core x86\_64 processor (Intel Core i7/i9 or AMD Ryzen 7/9, 8+ physical cores).
-  \item \textbf{Memory (RAM):} 16 GB minimum, 32 GB recommended, allocated across PostgreSQL (1 GB), Qdrant (2 GB), FastAPI Backend (2 GB), and Ollama Runtime (8 GB).
-  \item \textbf{Accelerator (GPU):} Single NVIDIA GPU with 8+ GB VRAM supporting CUDA compute capability 8.0+ (RTX 3070/4060 or Tesla T4), or quantized CPU inference via Ollama.
-  \item \textbf{Storage Subsystem:} High-speed NVMe SSD with 20+ GB storage for indices, weights, and WAL logs.
-  \item \textbf{Operating System:} Microsoft Windows 11 Professional (WSL2 Ubuntu 24.04 kernel) or native Linux.
+  \item \textbf{Processor (CPU):} Multi-core x86\_64 processor (evaluated on 13th Gen Intel Core i5-13420H, 2.10 GHz).
+  \item \textbf{Memory (RAM):} 16 GB RAM (evaluated on 16 GB DDR5 5200 MT/s host), allocated across PostgreSQL, Qdrant, FastAPI Backend, and Ollama Runtime.
+  \item \textbf{Accelerator (GPU):} Single NVIDIA GPU with 6+ GB VRAM supporting CUDA (verified on NVIDIA GeForce RTX 4050 Laptop GPU, 6 GB VRAM), or quantized CPU inference via Ollama.
+  \item \textbf{Storage Subsystem:} High-speed NVMe SSD (512 GB NVMe SSD, 477 GB formatted capacity) for vector indices, model weights, and WAL logs.
+  \item \textbf{Operating System:} Microsoft Windows 11 (Home Single Language 26H2 / WSL2) or native Linux.
 \end{itemize}
 
 \section{Four-Tier Sovereign System Architecture}
@@ -77,75 +85,73 @@ The system is structured into four functional tiers, illustrated in Figure \ref{
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{0.98\textwidth}{!}{%
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
   tier/.style={
-    rectangle, rounded corners=6pt, draw=#1!80!black, top color=#1!7, bottom color=white,
-    thick, text width=3.3cm, minimum height=3.2cm, align=left, font=\footnotesize\sffamily,
-    inner sep=6pt, drop shadow={opacity=0.08, shadow xshift=1pt, shadow yshift=-1pt}
+    rectangle, rounded corners=2pt, draw=black!85, fill=black!3,
+    line width=0.8pt, text width=5.4cm, minimum height=3.1cm, align=left, font=\small\rmfamily,
+    inner sep=8pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}
   },
-  arrow/.style={-{Stealth[length=7pt, width=4.5pt]}, very thick, draw=navyblue!85},
-  lbl/.style={font=\scriptsize\bfseries\sffamily\color{navyblue!85}, above=3pt}
+  arrow/.style={-{Stealth[length=7pt, width=5pt]}, line width=0.95pt, draw=black!85},
+  lbl/.style={font=\footnotesize\bfseries\rmfamily, fill=white, align=center, inner sep=2pt}
 ]
 
-  % Tier 1 Card
-  \node[tier=teal] (t1) at (0,0) {
-    {\centering\textbf{\color{teal!85!black}\normalsize 1. Ingestion}\par}\vspace{3pt}
-    \hrule height 0.4pt\vspace{5pt}
-    $\bullet$ Wazuh SIEM / Syslog\\
-    $\bullet$ Pydantic Normalizer\\
-    $\bullet$ Observable Extraction\\
-    $\bullet$ Namespace Isolation
+  % Top Row: Tier 1 -> Tier 2 (generous 3.3cm clear gap between boxes)
+  \node[tier] (t1) at (0, 0) {
+    {\centering\textbf{\normalsize 1. Telemetry Ingestion}\par}\vspace{4pt}
+    \hrule height 0.5pt\vspace{6pt}
+    $\bullet$ Wazuh SIEM JSON / Syslog\\
+    $\bullet$ Pydantic Alert Normalization\\
+    $\bullet$ Deterministic IoC Extraction\\
+    $\bullet$ Namespace Data Isolation
   };
 
-  % Tier 2 Card
-  \node[tier=blue] (t2) at (4.7,0) {
-    {\centering\textbf{\color{blue!85!black}\normalsize 2. Retrieval}\par}\vspace{3pt}
-    \hrule height 0.4pt\vspace{5pt}
-    $\bullet$ Qdrant HNSW Index\\
-    $\bullet$ 1,618 MITRE Chunks\\
-    $\bullet$ 144 NIST NVD CVEs\\
-    $\bullet$ Bitset Payload Filtering
+  \node[tier, fill=white] (t2) at (9.2, 0) {
+    {\centering\textbf{\normalsize 2. Knowledge Retrieval}\par}\vspace{4pt}
+    \hrule height 0.5pt\vspace{6pt}
+    $\bullet$ Qdrant HNSW Vector Index\\
+    $\bullet$ 1,618 MITRE ATT\&CK Chunks\\
+    $\bullet$ 144 NIST NVD CVE Records\\
+    $\bullet$ Entity-Anchored Bitset Filter
   };
 
-  % Tier 3 Card
-  \node[tier=purple] (t3) at (9.4,0) {
-    {\centering\textbf{\color{purple!85!black}\normalsize 3. Reasoning}\par}\vspace{3pt}
-    \hrule height 0.4pt\vspace{5pt}
-    $\bullet$ Ollama / Qwen3:8B\\
-    $\bullet$ Greedy Decoding ($T=0$)\\
-    $\bullet$ Citation Verification\\
-    $\bullet$ PostgreSQL Persistence
+  % Bottom Row: Tier 3 -> Tier 4
+  \node[tier] (t3) at (9.2, -5.1) {
+    {\centering\textbf{\normalsize 3. Reasoning \& Governance}\par}\vspace{4pt}
+    \hrule height 0.5pt\vspace{6pt}
+    $\bullet$ Local Ollama / Qwen3:8B LLM\\
+    $\bullet$ Deterministic Greedy ($T=0.0$)\\
+    $\bullet$ Automated Citation Audit\\
+    $\bullet$ PostgreSQL Schema Persistence
   };
 
-  % Tier 4 Card
-  \node[tier=orange] (t4) at (14.1,0) {
-    {\centering\textbf{\color{orange!85!black}\normalsize 4. Console}\par}\vspace{3pt}
-    \hrule height 0.4pt\vspace{5pt}
-    $\bullet$ React 19 Web App\\
-    $\bullet$ Real-Time SSE Stream\\
-    $\bullet$ D3 Incident Graph\\
-    $\bullet$ Analyst Triage Queue
+  \node[tier, fill=white] (t4) at (0, -5.1) {
+    {\centering\textbf{\normalsize 4. Analyst Web Console}\par}\vspace{4pt}
+    \hrule height 0.5pt\vspace{6pt}
+    $\bullet$ React 19 + TypeScript UI\\
+    $\bullet$ Real-Time SSE Streaming\\
+    $\bullet$ Interactive D3.js Entity Graph\\
+    $\bullet$ Triage Queue \& Audit Views
   };
 
-  % Clean Flow Arrows with Short Centered Labels Cleanly Elevated
+  % Connectors centered cleanly in wide open gaps
   \draw[arrow] (t1.east) -- (t2.west);
-  \node[font=\scriptsize\bfseries\sffamily\color{navyblue!90}, above=5pt] at ($(t1.east)!0.5!(t2.west)$) {Alert};
+  \node[lbl, above=4pt] at ($(t1.east)!0.5!(t2.west)$) {Normalized\\Alert};
 
-  \draw[arrow] (t2.east) -- (t3.west);
-  \node[font=\scriptsize\bfseries\sffamily\color{navyblue!90}, above=5pt] at ($(t2.east)!0.5!(t3.west)$) {Evidence};
+  \draw[arrow] (t2.south) -- (t3.north);
+  \node[lbl, right=6pt] at ($(t2.south)!0.5!(t3.north)$) {Top-$k$ Evidence};
 
-  \draw[arrow] (t3.east) -- (t4.west);
-  \node[font=\scriptsize\bfseries\sffamily\color{navyblue!90}, above=5pt] at ($(t3.east)!0.5!(t4.west)$) {Advisory};
+  \draw[arrow] (t3.west) -- (t4.east);
+  \node[lbl, above=4pt] at ($(t3.west)!0.5!(t4.east)$) {Verified\\Advisory};
 
   % Clean Sovereign Perimeter Frame
   \begin{scope}[on background layer]
-    \node[draw=navyblue!50, dashed, thick, rounded corners=8pt, fill=blue!1!white,
-          fit=(t1) (t4), inner xsep=12pt, inner ysep=18pt] (frame) {};
+    \node[draw=black!65, dashed, line width=0.9pt, rounded corners=2pt, fill=white,
+          fit=(t1) (t2) (t3) (t4), inner xsep=14pt, inner ysep=20pt] (frame) {};
   \end{scope}
 
-  % Sovereign Perimeter Header Label (cleanly positioned above frame border)
-  \node[font=\small\bfseries\sffamily\color{navyblue!90}, fill=white, draw=navyblue!50, rounded corners=3pt, inner sep=3.5pt]
+  % Sovereign Perimeter Header Label
+  \node[font=\small\bfseries\rmfamily, fill=white, draw=black!65, rounded corners=1pt, inner sep=4pt]
     at (frame.north) {Sovereign On-Premise Perimeter (100\% Local Execution $\cdot$ Zero Cloud Data Egress)};
 
 \end{tikzpicture}%
@@ -186,64 +192,107 @@ During Stage 1 auditing, benchmark evaluations were observed colliding with hist
 \begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
-  scale=0.88, transform shape,
-  table/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=4pt, font=\footnotesize, align=left, inner sep=5pt},
-  fk/.style={-{Stealth[length=6pt]}, very thick, draw=red!70!black}
+  entitybody/.style={
+    rectangle, draw=black!85, line width=0.9pt, fill=white,
+    font=\small\rmfamily, align=left, inner sep=0pt, outer sep=0pt,
+    anchor=north
+  },
+  entityhdr/.style={
+    rectangle, draw=black!85, line width=0.9pt, fill=black!85,
+    text=white, font=\normalsize\bfseries\rmfamily,
+    minimum height=0.68cm, inner sep=0pt, outer sep=0pt,
+    anchor=south west
+  },
+  rel/.style={line width=1.0pt, draw=black!85}
 ]
-  \node[table, text width=5.2cm] (alerts) {
-    \textbf{\large alerts}\\[2pt]
-    \rule{5.2cm}{0.4pt}\\[4pt]
-    \textbf{id}: Integer [PK]\\
-    external\_id: String(64) [Unique]\\
-    timestamp: DateTime\\
-    data\_source: String(32)\\
-    agent\_id: String(32)\\
-    rule\_id: String(32)\\
-    rule\_description: Text\\
-    severity: Integer\\
-    source\_ip: String(45)\\
-    raw\_payload: JSONB
-  };
 
-  \node[table, text width=5.4cm, right=1.3cm of alerts] (analyses) {
-    \textbf{\large analyses}\\[2pt]
-    \rule{5.4cm}{0.4pt}\\[4pt]
-    \textbf{id}: Integer [PK]\\
-    \textbf{alert\_id}: Integer [FK $\to$ alerts.id]\\
-    summary: Text\\
-    severity\_assessment: String(32)\\
-    explanation: Text\\
-    recommended\_investigation: Text\\
-    confidence: String(16)\\
-    model\_name: String(64)\\
-    analysis\_type: String(32)\\
-    created\_at: DateTime
+  % Entity 1: alerts (Top)
+  \node[entitybody] (alerts) at (0, 0) {%
+    \renewcommand{\arraystretch}{1.22}%
+    \begin{tabular}{@{\hspace{10pt}}p{4.3cm}@{\hspace{12pt}}p{3.2cm}@{\hspace{10pt}}}
+      \textbf{\underline{id}} (\textsc{pk}) & \texttt{INTEGER} \\
+      \hline
+      external\_id (\textsc{uq}) & \texttt{VARCHAR(64)} \\
+      timestamp & \texttt{TIMESTAMP} \\
+      data\_source (\textsc{idx}) & \texttt{VARCHAR(32)} \\
+      agent\_id & \texttt{VARCHAR(32)} \\
+      rule\_id & \texttt{VARCHAR(32)} \\
+      rule\_description & \texttt{TEXT} \\
+      severity & \texttt{INTEGER} \\
+      source\_ip & \texttt{VARCHAR(45)} \\
+      raw\_payload & \texttt{JSONB}
+    \end{tabular}%
   };
+  \path let \p1 = (alerts.west), \p2 = (alerts.east) in
+    node[entityhdr, minimum width={\x2-\x1}] (alerts_hdr) at (alerts.north west) {alerts};
 
-  \node[table, text width=5.4cm, below=0.9cm of analyses] (evidence) {
-    \textbf{\large evidence}\\[2pt]
-    \rule{5.4cm}{0.4pt}\\[4pt]
-    \textbf{id}: Integer [PK]\\
-    \textbf{analysis\_id}: Integer [FK $\to$ analyses.id]\\
-    source: String(32)\\
-    document\_id: String(64)\\
-    title: String(255)\\
-    content: Text\\
-    relevance\_score: Float\\
-    citation: String(255)
+  % Entity 2: analyses (Middle)
+  \node[entitybody] (analyses) at (0, -7.8) {%
+    \renewcommand{\arraystretch}{1.20}%
+    \begin{tabular}{@{\hspace{10pt}}p{4.3cm}@{\hspace{12pt}}p{3.2cm}@{\hspace{10pt}}}
+      \textbf{\underline{id}} (\textsc{pk}) & \texttt{INTEGER} \\
+      \textit{alert\_id} (\textsc{fk}) & \texttt{INTEGER} \\
+      \hline
+      summary & \texttt{TEXT} \\
+      severity\_assessment & \texttt{VARCHAR(32)} \\
+      explanation & \texttt{TEXT} \\
+      recommended\_steps & \texttt{TEXT} \\
+      confidence & \texttt{VARCHAR(16)} \\
+      model\_name & \texttt{VARCHAR(64)} \\
+      analysis\_type & \texttt{VARCHAR(32)} \\
+      created\_at & \texttt{TIMESTAMP}
+    \end{tabular}%
   };
+  \path let \p1 = (analyses.west), \p2 = (analyses.east) in
+    node[entityhdr, minimum width={\x2-\x1}] (analyses_hdr) at (analyses.north west) {analyses};
 
-  \draw[fk] (analyses.west) -- (alerts.east);
-  \draw[fk] (evidence.north) -- (analyses.south);
+  % Entity 3: evidence (Bottom)
+  \node[entitybody] (evidence) at (0, -15.6) {%
+    \renewcommand{\arraystretch}{1.20}%
+    \begin{tabular}{@{\hspace{10pt}}p{4.3cm}@{\hspace{12pt}}p{3.2cm}@{\hspace{10pt}}}
+      \textbf{\underline{id}} (\textsc{pk}) & \texttt{INTEGER} \\
+      \textit{analysis\_id} (\textsc{fk}) & \texttt{INTEGER} \\
+      \hline
+      source & \texttt{VARCHAR(32)} \\
+      document\_id & \texttt{VARCHAR(64)} \\
+      title & \texttt{VARCHAR(255)} \\
+      content & \texttt{TEXT} \\
+      relevance\_score & \texttt{FLOAT} \\
+      citation & \texttt{VARCHAR(255)}
+    \end{tabular}%
+  };
+  \path let \p1 = (evidence.west), \p2 = (evidence.east) in
+    node[entityhdr, minimum width={\x2-\x1}] (evidence_hdr) at (evidence.north west) {evidence};
+
+  % Vertical Crow's Foot 1:N Connector 1: alerts (1) --< analyses (N)
+  \draw[rel] (alerts.south) -- (analyses_hdr.north);
+  \draw[rel] ($(alerts.south)+(-0.22, -0.26)$) -- ($(alerts.south)+(0.22, -0.26)$);
+  \node[font=\small\bfseries, anchor=east] at ($(alerts.south)+(-0.30, -0.26)$) {1};
+  \draw[rel] ($(analyses_hdr.north)+(-0.22, 0.34)$) -- ($(analyses_hdr.north)+(0.22, 0.34)$);
+  \draw[rel] ($(analyses_hdr.north)+(0, 0.34)$) -- ($(analyses_hdr.north)+(-0.20, 0)$);
+  \draw[rel] ($(analyses_hdr.north)+(0, 0.34)$) -- ($(analyses_hdr.north)+(0.20, 0)$);
+  \node[font=\small\bfseries, anchor=east] at ($(analyses_hdr.north)+(-0.30, 0.34)$) {$N$};
+  \node[overlay, font=\small\itshape, right=10pt, fill=white, inner sep=2pt] at ($(alerts.south)!0.5!(analyses_hdr.north)$) {triggers ($1 : N$ via \texttt{alert\_id})};
+
+  % Vertical Crow's Foot 1:N Connector 2: analyses (1) --< evidence (N)
+  \draw[rel] (analyses.south) -- (evidence_hdr.north);
+  \draw[rel] ($(analyses.south)+(-0.22, -0.26)$) -- ($(analyses.south)+(0.22, -0.26)$);
+  \node[font=\small\bfseries, anchor=east] at ($(analyses.south)+(-0.30, -0.26)$) {1};
+  \draw[rel] ($(evidence_hdr.north)+(-0.22, 0.34)$) -- ($(evidence_hdr.north)+(0.22, 0.34)$);
+  \draw[rel] ($(evidence_hdr.north)+(0, 0.34)$) -- ($(evidence_hdr.north)+(-0.20, 0)$);
+  \draw[rel] ($(evidence_hdr.north)+(0, 0.34)$) -- ($(evidence_hdr.north)+(0.20, 0)$);
+  \node[font=\small\bfseries, anchor=east] at ($(evidence_hdr.north)+(-0.30, 0.34)$) {$N$};
+  \node[overlay, font=\small\itshape, right=10pt, fill=white, inner sep=2pt] at ($(analyses.south)!0.5!(evidence_hdr.north)$) {cites ($1 : N$ via \texttt{analysis\_id})};
+
 \end{tikzpicture}
-\caption{Entity-Relationship Diagram of the PostgreSQL database schema illustrating foreign key relationships between alerts, analyses, and verified evidence.}
+\caption{Relational Entity-Relationship Diagram (Crow's Foot One-to-Many $1:N$ notation: each \texttt{alerts} record triggers $N$ \texttt{analyses}, and each analysis cites $N$ \texttt{evidence} chunks).}
 \label{fig:erd_diagram}
 \end{figure}
 
 \section{REST and Real-Time SSE API Architecture}
 \label{sec:api_architecture}
 The backend delivers a comprehensive suite of \textbf{21 REST and SSE endpoints} partitioned into five modular service groups (summarized in Table \ref{tab:api_catalog}):
-\begin{itemize}[itemsep=1pt,topsep=2pt]
+\begin{itemize}[itemsep=0pt,topsep=1pt,parsep=0pt]
   \item \textbf{Alert Management (7 endpoints):} Ingestion, normalization, pagination, detail inspection, deterministic context extraction, and D3.js entity graph topology generation.
   \item \textbf{AI Analysis \& Execution Traces (5 endpoints):} Tri-mode triage execution, detail retrieval, queries by alert ID, real-time SSE token streaming, and historical trace auditing.
   \item \textbf{Data Source Management (4 endpoints):} Active source status, workspace switching, synthetic demo scenario seeding, and benchmark namespace isolation.
@@ -255,26 +304,32 @@ The backend delivers a comprehensive suite of \textbf{21 REST and SSE endpoints}
 \centering
 \caption{Modular architecture of backend REST and Server-Sent Event (SSE) API services.}
 \label{tab:api_catalog}
-\small
-\begin{tabularx}{\textwidth}{@{}l c p{4.2cm} X@{}}
-\toprule
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabularx}{\textwidth}{|l|c|p{3.6cm}|X|}
+\hline
 \textbf{API Service Group} & \textbf{Endpoints} & \textbf{Key Endpoint Routes} & \textbf{Core Functional Responsibility} \\
-\midrule
-\textbf{Alert Management}  & 7 & \texttt{/api/v1/alerts/} & Ingestion, normalization, pagination, context extraction, and D3 graph export. \\
-\textbf{Analysis \& Trace} & 5 & \texttt{/api/v1/analyses/} & Tri-mode AI analysis execution, real-time SSE token streaming, and trace logging. \\
+\hline
+\textbf{Alert Management}  & 7 & \texttt{/api/v1/\allowbreak alerts/} & Ingestion, normalization, pagination, context extraction, and D3 graph export. \\
+\hline
+\textbf{Analysis \& Trace} & 5 & \texttt{/api/v1/\allowbreak analyses/} & Tri-mode AI analysis execution, real-time SSE token streaming, and trace logging. \\
+\hline
 \textbf{Data Source Mgmt}  & 4 & \texttt{/api/v1/\allowbreak datasources/} & Workspace switching, demo scenario seeding, and benchmark namespace isolation. \\
+\hline
 \textbf{Knowledge Base}    & 3 & \texttt{/api/v1/\allowbreak knowledge/} & Qdrant collection monitoring, chunk count inspection, and ad-hoc vector search. \\
+\hline
 \textbf{System Telemetry}  & 2 & \texttt{/api/v1/health} & Deep component health probing (Ollama, Qdrant, PostgreSQL, Wazuh) and metrics. \\
-\midrule
-\textbf{Total API Suite}   & \textbf{21} & \multicolumn{2}{l}{\textbf{Comprehensive Asynchronous FastAPI Service Endpoints}} \\
-\bottomrule
+\hline
+\textbf{Total API Suite}   & \textbf{21} & \multicolumn{2}{l|}{\textbf{Comprehensive Asynchronous FastAPI Service Endpoints}} \\
+\hline
 \end{tabularx}
 \end{table}
 
 \section{Wazuh Integration Architecture and Current Boundary Limitations}
 \label{sec:wazuh_integration_arch}
 The platform interfaces with Wazuh SIEM through a decoupled client abstraction (\texttt{BaseWazuhClient}) providing two concrete transport drivers:
-\begin{itemize}[itemsep=1pt,topsep=2pt]
+\begin{itemize}[itemsep=0pt,topsep=1pt,parsep=0pt]
   \item \textbf{\texttt{MockWazuhClient}:} Emits realistic mock Wazuh alert JSON payloads mirroring official indexer documents (including \texttt{rule}, \texttt{agent}, and \texttt{data} sub-trees) for offline testing and CI/CD validation.
   \item \textbf{\texttt{RealWazuhClient}:} Implements secure HTTPS transport over the Wazuh REST API and OpenSearch indexer, negotiating TLS JWT tokens and fetching live alerts sorted descending by timestamp.
 \end{itemize}

@@ -12,39 +12,39 @@ To defend against this evolving adversary landscape, modern organizations rely o
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{0.96\textwidth}{!}{%
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  box/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=4pt, thick, align=center, font=\footnotesize, text width=2.8cm, minimum height=1.3cm, inner sep=5pt},
-  alert/.style={rectangle, draw=red!70!black, fill=red!10, rounded corners=4pt, thick, align=center, font=\footnotesize, text width=2.8cm, minimum height=1.3cm, inner sep=5pt},
-  soc/.style={rectangle, draw=green!60!black, fill=green!8, rounded corners=4pt, thick, align=center, font=\footnotesize, text width=2.8cm, minimum height=1.3cm, inner sep=5pt},
-  arrow/.style={-{Stealth[length=6pt, width=4pt]}, very thick, draw=black!75},
-  lbl/.style={font=\scriptsize\bfseries\sffamily, above=3pt}
+  box/.style={rectangle, draw=black!85, fill=black!3, rounded corners=2pt, line width=0.8pt, align=center, font=\small\rmfamily, text width=3.1cm, minimum height=1.35cm, inner sep=5pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  alert/.style={rectangle, draw=black!85, fill=black!8, rounded corners=2pt, line width=0.9pt, align=center, font=\small\rmfamily, text width=3.1cm, minimum height=1.35cm, inner sep=5pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  soc/.style={rectangle, draw=black!85, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\small\rmfamily, text width=3.1cm, minimum height=1.35cm, inner sep=5pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  arrow/.style={-{Stealth[length=6.5pt, width=4.5pt]}, line width=0.9pt, draw=black!85},
+  lbl/.style={font=\footnotesize\bfseries\rmfamily, above=4pt}
 ]
-  % Top Row (Left to Right)
+  % Top Row (Left to Right, 3.0cm open channel between boxes)
   \node[box] (endpoints) at (0, 0) {Endpoints \& Servers\\(10,000+ Nodes)};
-  \node[box] (siem) at (4.6, 0) {Wazuh SIEM / XDR\\Correlation Engine};
-  \node[alert] (alerts) at (9.2, 0) {Alert Inundation\\(1,000+ Daily Logs)};
+  \node[box] (siem) at (6.4, 0) {Wazuh SIEM / XDR\\Correlation Engine};
+  \node[alert] (alerts) at (12.8, 0) {\textbf{Alert Inundation}\\(1,000+ Daily Logs)};
 
   % Bottom Row (Right to Left)
-  \node[soc] (tier1) at (9.2, -2.2) {Tier-1 Analysts\\Alert Fatigue (40\% Drop)};
-  \node[soc] (escalate) at (4.6, -2.2) {Tier-2 Response\\Deep Forensics};
-  \node[box] (hunt) at (0, -2.2) {Tier-3 Hunt\\Threat Emulation};
+  \node[soc] (tier1) at (12.8, -2.9) {Tier-1 Analysts\\Alert Fatigue (40\% Drop)};
+  \node[soc] (escalate) at (6.4, -2.9) {Tier-2 Response\\Deep Forensics};
+  \node[box] (hunt) at (0, -2.9) {Tier-3 Hunt\\Threat Emulation};
 
-  % Connectors
+  % Connectors centered in wide 3.0cm channels
   \draw[arrow] (endpoints.east) -- (siem.west);
-  \node[lbl, color=blue!80!black] at ($(endpoints.east)!0.5!(siem.west)$) {Telemetry};
+  \node[lbl] at ($(endpoints.east)!0.5!(siem.west)$) {Telemetry};
 
   \draw[arrow] (siem.east) -- (alerts.west);
-  \node[lbl, color=red!80!black] at ($(siem.east)!0.5!(alerts.west)$) {Triggers};
+  \node[lbl] at ($(siem.east)!0.5!(alerts.west)$) {Alerts};
 
   \draw[arrow] (alerts.south) -- (tier1.north);
-  \node[font=\scriptsize\bfseries\sffamily\color{red!80!black}, right=4pt] at ($(alerts.south)!0.5!(tier1.north)$) {Triage Load};
+  \node[font=\footnotesize\bfseries\rmfamily, right=6pt] at ($(alerts.south)!0.5!(tier1.north)$) {Triage Queue};
 
   \draw[arrow] (tier1.west) -- (escalate.east);
-  \node[lbl, color=green!60!black] at ($(tier1.west)!0.5!(escalate.east)$) {Escalate};
+  \node[lbl] at ($(tier1.west)!0.5!(escalate.east)$) {Escalate};
 
   \draw[arrow] (escalate.west) -- (hunt.east);
-  \node[lbl, color=blue!80!black] at ($(escalate.west)!0.5!(hunt.east)$) {Intel};
+  \node[lbl] at ($(escalate.west)!0.5!(hunt.east)$) {Intel};
 \end{tikzpicture}%
 }
 \caption{Traditional multi-tier Security Operations Center triage workflow illustrating the Tier-1 bottleneck.}
@@ -96,16 +96,20 @@ To address this challenge, four primary research and engineering objectives are 
 \caption{System objectives and their corresponding architectural implementations.}
 \label{tab:objectives_alignment}
 \small
-\begin{tabularx}{\textwidth}{@{}l p{4.2cm} X@{}}
-\toprule
+\begin{tabularx}{\textwidth}{|c|p{4.0cm}|X|}
+\hline
 \textbf{No.} & \textbf{Core Objective} & \textbf{Architectural Implementation} \\
-\midrule
+\hline
 1 & Sovereign Privacy & Fully local execution using FastAPI, PostgreSQL, Qdrant, and Ollama (\texttt{qwen3:8b}); zero external cloud calls. \\
+\hline
 2 & Semantic Drift Resolution & Entity-Anchored Dual Retrieval combining exact payload filtering with dense vector search in Qdrant. \\
+\hline
 3 & Advisory Triage Support & Automated generation of standardized incident summaries, severity ratings, MITRE mappings, and non-destructive containment playbooks. \\
+\hline
 4 & Auditability \& Governance & Automated citation validation verifying reference-ID existence in threat documentation (97.3\% valid reference rate). \\
+\hline
 5 & Rigorous Empirical Validation & Controlled 120-run benchmark across 40 Dataset v2 scenarios with complete statistical provenance and failure analysis. \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 

@@ -40,8 +40,14 @@
 \usepackage{titlesec}
 
 \titleformat{\chapter}[display]
-  {\normalfont\Large\bfseries}{\chaptertitlename\ \thechapter}{4pt}{\huge}
+  {\normalfont\rmfamily\Large\bfseries}{\chaptertitlename\ \thechapter}{4pt}{\huge\rmfamily}
+\titleformat{name=\chapter,numberless}[display]
+  {\centering\normalfont\rmfamily\huge\bfseries}{}{0pt}{}
+\titleformat*{\section}{\normalfont\rmfamily\Large\bfseries}
+\titleformat*{\subsection}{\normalfont\rmfamily\large\bfseries}
+\titleformat*{\subsubsection}{\normalfont\rmfamily\normalsize\bfseries}
 \titlespacing*{\chapter}{0pt}{0pt}{10pt}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{14pt}
 \titlespacing*{\section}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt minus 1pt}
 \titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{2pt plus 1pt minus 1pt}
 \titlespacing*{\subsubsection}{0pt}{4pt plus 1pt minus 1pt}{2pt plus 1pt minus 1pt}
@@ -66,6 +72,7 @@
 \setlist{itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
 \usepackage{ragged2e}
 \usepackage{etoolbox}
+\usepackage[section]{placeins}
 \usepackage{pdfpages}
 \usepackage{imakeidx}
 \usepackage{xparse}
@@ -96,7 +103,8 @@
     numbers=none,
     tabsize=2,
     aboveskip=4pt,
-    belowskip=4pt
+    belowskip=4pt,
+    float=htbp
 }
 
 % Algorithms
@@ -192,37 +200,23 @@
 \setlength{\parskip}{2pt}
 \setlength{\parindent}{1.2em}
 
+\renewcommand{\arraystretch}{1.25}
+
 % ------------------------------------------------
 % PAGE HEADERS AND FOOTERS
 % ------------------------------------------------
 
 \pagestyle{fancy}
-
-\renewcommand{\chaptermark}[1]{
-    \markright{\chaptername\ \thechapter.\ #1}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
 }
-
-\renewcommand{\sectionmark}[1]{
-    \markright{\thesection.\ #1}
-}
-
-\lhead[\fancyplain{}{}]
-      {\fancyplain{}{\bfseries\rightmark}}
-
-\chead[\fancyplain{}{}]
-      {\fancyplain{}{}}
-
-\rhead[\fancyplain{}{}]
-      {\fancyplain{}{\bfseries\thepage}}
-
-\lfoot[\fancyplain{}{}]
-      {\fancyplain{}{}}
-
-\cfoot[\fancyplain{}{}]
-      {\fancyplain{}{}}
-
-\rfoot[\fancyplain{}{}]
-      {\fancyplain{}{\bfseries\today}}
 
 % ------------------------------------------------
 % FOOTNOTE SPACING

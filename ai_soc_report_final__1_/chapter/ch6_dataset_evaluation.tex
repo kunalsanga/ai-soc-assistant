@@ -38,23 +38,32 @@ Dataset v2 comprises \textbf{40 curated, non-overlapping enterprise scenarios} s
 \caption{Dataset v2 composition and scenario category distribution.}
 \label{tab:dataset_distribution}
 \small
-\begin{tabularx}{\textwidth}{@{}l l c X@{}}
-\toprule
+\begin{tabularx}{\textwidth}{|l|l|c|X|}
+\hline
 \textbf{Category ID} & \textbf{Tactical Category} & \textbf{Count ($N$)} & \textbf{Representative Attack Scenarios / Activities} \\
-\midrule
+\hline
 Cat-01 & Reconnaissance & 4 & Nmap SYN scan, active directory user enum, ping sweep. \\
+\hline
 Cat-02 & Initial Access & 4 & Spearphishing doc, external RDP probe, web shell upload. \\
+\hline
 Cat-03 & Execution & 4 & Encoded PowerShell script, CMD execution, WMI invocation. \\
+\hline
 Cat-04 & Persistence & 4 & Scheduled task creation, registry Run key, service install. \\
+\hline
 Cat-05 & Privilege Escalation & 4 & Sudo abuse, UAC bypass, token impersonation, setuid binary. \\
+\hline
 Cat-06 & Defense Evasion & 4 & Event log wipe, process injection, masquerading in Temp. \\
+\hline
 Cat-07 & Credential Access & 4 & LSASS memory dump, SSH brute force, /etc/shadow read. \\
+\hline
 Cat-08 & Command and Control & 4 & Outbound RDP session, DNS tunneling, HTTPS beaconing. \\
+\hline
 Cat-09 & Impact & 4 & Ransomware note drop, file encryption, database wipe. \\
+\hline
 Cat-10 & Benign Negative Controls & 4 & Authorized Nessus scan, sysadmin backup, PowerShell update. \\
-\midrule
+\hline
 \textbf{Total} & \textbf{10 Uniform Categories} & \textbf{40} & \textbf{36 Multi-Stage Attack Cases + 4 Benign Controls} \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -85,25 +94,28 @@ All 120 benchmark runs and 40 ablation runs executed locally under the configura
 \caption{Host experimental parameters and software configuration.}
 \label{tab:execution_parameters}
 \small
-\begin{tabularx}{\textwidth}{@{}l p{4.2cm} X@{}}
-\toprule
+\begin{tabularx}{\textwidth}{|l|p{3.8cm}|X|}
+\hline
 \textbf{Category} & \textbf{Component} & \textbf{Configuration Value / Version} \\
-\midrule
-\textbf{Host Hardware} & Processor (CPU) & Intel Core i7-12700H (14 cores, 20 threads) \\
-                       & System Memory (RAM) & 32 GB DDR5 4800 MHz \\
-                       & Storage Subsystem & 1 TB NVMe PCIe 4.0 SSD \\
-                       & Graphics Accelerator & NVIDIA GeForce RTX 3060 Laptop GPU (6 GB VRAM) \\
-\midrule
-\textbf{Environment}   & Operating System & Windows 11 Pro 64-bit / WSL2 Ubuntu 22.04 \\
-                       & Container Engine & Docker Desktop 4.79.0 / Docker Engine 29.5.3 \\
-                       & Database Version & PostgreSQL 15.4 (Alpine container) \\
+\hline
+\multirow{4}{*}{\textbf{Host Hardware}}
+                       & Processor (CPU) & 13th Gen Intel Core i5-13420H (2.10 GHz) \\ \cline{2-3}
+                       & System Memory (RAM) & 16 GB DDR5 (5200 MT/s, 15.7 GB usable) \\ \cline{2-3}
+                       & Storage Subsystem & 512 GB NVMe SSD (477 GB formatted capacity) \\ \cline{2-3}
+                       & Graphics Accelerator & NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM) \\
+\hline
+\multirow{4}{*}{\textbf{Environment}}
+                       & Operating System & Windows 11 Home Single Language (26H2) / WSL2 \\ \cline{2-3}
+                       & Container Engine & Docker Desktop 4.79.0 / Docker Engine 29.5.3 \\ \cline{2-3}
+                       & Database Version & PostgreSQL 15.4 (Alpine container) \\ \cline{2-3}
                        & Vector Engine & Qdrant v1.18.2 (Official container) \\
-\midrule
-\textbf{Model Config}  & Reasoning Model & Qwen3:8B (\texttt{qwen3:8b} via Ollama v0.5.4) \\
-                       & Embedding Model & \texttt{sentence-transformers/\allowbreak all-MiniLM-L6-v2} (384-dim) \\
-                       & Lexical Baseline & HashingEmbeddingProvider (2-gram, 256-dim) \\
-                       & Decoding Temperature & $T = 0.0$ (Strict greedy decoding) \\
+\hline
+\multirow{5}{*}{\textbf{Model Config}}
+                       & Reasoning Model & Qwen3:8B (\texttt{qwen3:8b} via Ollama v0.5.4) \\ \cline{2-3}
+                       & Embedding Model & \texttt{sentence-transformers/\allowbreak all-MiniLM-L6-v2} (384-dim) \\ \cline{2-3}
+                       & Lexical Baseline & HashingEmbeddingProvider (2-gram, 256-dim) \\ \cline{2-3}
+                       & Decoding Temperature & $T = 0.0$ (Strict greedy decoding) \\ \cline{2-3}
                        & Context Window & 32,768 tokens (Prompt truncated at 1,000 completion tokens) \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}

@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-10T03:10:26.542404</dc:date>
+    <dc:date>2026-12-02T15:46:56.382578</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 15.264 75.111195 15.264 81.401656
 L 15.264 282.696406 
 Q 15.264 288.986867 23.328 288.986867 
 z
-" clip-path="url(#pc4d76a815c)" style="fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p962e0e1a1b)" style="fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 216.864 288.986867 
@@ -53,7 +53,7 @@ Q 208.8 75.111195 208.8 81.401656
 L 208.8 282.696406 
 Q 208.8 288.986867 216.864 288.986867 
 z
-" clip-path="url(#pc4d76a815c)" style="fill: #f0fdf4; stroke: #10b981; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p962e0e1a1b)" style="fill: #f0fdf4; stroke: #10b981; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 426.528 288.986867 
@@ -66,7 +66,7 @@ Q 418.464 75.111195 418.464 81.401656
 L 418.464 282.696406 
 Q 418.464 288.986867 426.528 288.986867 
 z
-" clip-path="url(#pc4d76a815c)" style="fill: #fdf4ff; stroke: #c084fc; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p962e0e1a1b)" style="fill: #fdf4ff; stroke: #c084fc; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 636.192 288.986867 
@@ -79,7 +79,7 @@ Q 628.128 75.111195 628.128 81.401656
 L 628.128 282.696406 
 Q 628.128 288.986867 636.192 288.986867 
 z
-" clip-path="url(#pc4d76a815c)" style="fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p962e0e1a1b)" style="fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- 1. INGESTION &amp; DATA -->
@@ -3484,7 +3484,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pc4d76a815c">
+  <clipPath id="p962e0e1a1b">
    <rect x="7.2" y="31.077969" width="806.4" height="314.523047"/>
   </clipPath>
  </defs>

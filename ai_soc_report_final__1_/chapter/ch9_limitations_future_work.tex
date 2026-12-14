@@ -30,19 +30,19 @@ Table \ref{tab:architectural_tradeoffs} synthesizes the architectural trade-offs
 \centering
 \caption{Architectural trade-offs evaluated in the design of the SOC Assistant.}
 \label{tab:architectural_tradeoffs}
-\scriptsize
-\begin{tabularx}{\textwidth}{@{}l p{3.2cm} p{3.2cm} X@{}}
-\toprule
+\footnotesize
+\begin{tabularx}{\textwidth}{|l|p{3.0cm}|p{2.8cm}|X|}
+\hline
 \textbf{Dimension} & \textbf{Selected Design} & \textbf{Alternative} & \textbf{Engineering Justification} \\
-\midrule
+\hline
 \textbf{Retrieval} & \textbf{Entity-Anchored Dual Retrieval} & Standard Dense RAG & Minor latency (240 ms vs 51 ms) yields a massive +67.5 pp leap in Recall@1 (90\% vs 22.5\%). \\
-\midrule
+\hline
 \textbf{Decoding} & \textbf{Greedy Decoding} ($T=0.0$) & Stochastic Sampling & Guarantees deterministic reproducibility and strict schema compliance. \\
-\midrule
+\hline
 \textbf{Deployment} & \textbf{Local Sovereign Host} (Ollama + Qdrant) & Cloud API (GPT-4 / Claude) & 50s local runtime eliminates data exfiltration and ongoing API costs. \\
-\midrule
+\hline
 \textbf{Remediation} & \textbf{Non-Destructive Advisory} & Autonomous Remediation & Advisory posture prevents automated denial-of-service from false positives. \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -57,10 +57,6 @@ To suppress context distractors without sacrificing RAG benefits, we propose:
 
 \section{Study Limitations and Future Research Directions}
 \label{sec:study_limitations}
-\textbf{Limitations:} (1) Dataset v2 comprises 40 curated scenarios; real enterprise logs exhibit long-tail alert distributions requiring wider testing; (2) Telemetry followed standardized Wazuh schemas rather than noisy live packet streams; (3) Inference was constrained to a single mobile GPU (RTX 3060, 6 GB VRAM) serving 8B models; (4) Citation validation confirms syntactic referential presence, not full natural language inference (NLI) sentence entailment.
+\textbf{Limitations:} (1) Dataset v2 comprises 40 curated scenarios; real enterprise logs exhibit long-tail alert distributions requiring wider testing; (2) Telemetry followed standardized Wazuh schemas rather than noisy live packet streams; (3) Inference was constrained to a single mobile GPU (NVIDIA RTX 4050, 6 GB VRAM) serving 8B models; (4) Citation validation confirms syntactic referential presence, not full natural language inference (NLI) sentence entailment.
 
 \textbf{Future Directions:} (1) \textbf{Temporal Correlation via TGNNs:} Integrate Temporal Graph Neural Networks to correlate disparate alerts into multi-stage attack campaigns; (2) \textbf{Domain Fine-Tuning (PEFT):} Fine-tune Qwen3:8B via QLoRA on incident triage data to natively output strict JSON; (3) \textbf{Live OpenSearch Streaming:} Connect Kafka pipelines for continuous multi-gigabit triage; (4) \textbf{Active Learning Feedback:} Convert analyst triage adjustments into preference pairs to fine-tune retrieval vector spaces dynamically.
-
-\section{Summary}
-\label{sec:ch9_summary}
-This chapter critically examined the balance between parametric and non-parametric knowledge, contextual distractors, system trade-offs, and defined clear engineering roadmaps for production enterprise deployment.

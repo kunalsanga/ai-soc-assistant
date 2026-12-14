@@ -88,18 +88,19 @@ def generate_figure1():
     y = np.arange(len(metrics))
     height = 0.24
     
-    fig, ax = plt.subplots(figsize=(8.5, 4.6))
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
     
-    rects1 = ax.barh(y + height, llm_vals, height, label="LLM-Only (Zero-Shot Baseline)", color=PALETTE["llm_only"], edgecolor="white", zorder=3)
-    rects2 = ax.barh(y, std_vals, height, label="Standard RAG (Dense Embedding)", color=PALETTE["standard_rag"], edgecolor="white", zorder=3)
-    rects3 = ax.barh(y - height, ea_vals, height, label="Evidence-Aware RAG (Proposed System)", color=PALETTE["evidence_aware"], edgecolor="white", zorder=3)
+    rects1 = ax.barh(y + height, llm_vals, height, label="LLM-Only (Zero-Shot)", color=PALETTE["llm_only"], edgecolor="white", zorder=3)
+    rects2 = ax.barh(y, std_vals, height, label="Standard RAG (Dense)", color=PALETTE["standard_rag"], edgecolor="white", zorder=3)
+    rects3 = ax.barh(y - height, ea_vals, height, label="Evidence-Aware RAG", color=PALETTE["evidence_aware"], edgecolor="white", zorder=3)
     
     ax.set_yticks(y)
-    ax.set_yticklabels(metrics, fontweight="semibold", fontsize=10.5)
+    ax.set_yticklabels(metrics, fontweight="bold", fontsize=11)
     ax.invert_yaxis()
     ax.set_xlim(0, 1.15)
-    ax.set_xlabel("Score (0.00 – 1.00)", fontweight="semibold")
-    ax.set_title("MITRE ATT&CK Technique Classification Performance\n(36 Attack Scenarios, Qwen3:8B via Ollama, Temperature = 0.0)", pad=14)
+    ax.set_xlabel("Score (0.00 – 1.00)", fontweight="bold", fontsize=11)
+    ax.tick_params(axis="x", labelsize=10.5)
+    ax.set_title("MITRE ATT&CK Technique Classification Performance\n(36 Attack Scenarios, Qwen3:8B via Ollama, T = 0.0)", pad=32, fontsize=12.5)
     ax.grid(axis="x", zorder=0)
     
     # Annotate exact numerical values on bars
@@ -109,14 +110,14 @@ def generate_figure1():
             ax.annotate(f"{w:.4f}",
                         xy=(w, rect.get_y() + rect.get_height() / 2),
                         xytext=(4, 0), textcoords="offset points",
-                        ha="left", va="center", fontsize=9, fontweight="bold", color="#1E293B")
+                        ha="left", va="center", fontsize=10, fontweight="bold", color="#0F172A")
             
-    ax.legend(loc="lower right", framealpha=0.95, edgecolor="#CBD5E1")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, framealpha=0.95, edgecolor="#CBD5E1", fontsize=9.5)
     
     # Source note box at bottom
-    fig.text(0.12, -0.04,
-             "Note: LLM-Only achieves highest classification F1 on this dataset due to 2 specific RAG edge cases (Case 20 distractor & Case 24 JSON error).\nOn 34 of 36 attack scenarios, LLM-Only and Evidence-Aware RAG achieved identical technique predictions.",
-             fontsize=8, color="#475569", style="italic")
+    fig.text(0.08, -0.05,
+             "Note: LLM-Only achieves highest F1 due to 2 RAG edge cases (Case 20 distractor & Case 24 JSON error).\nOn 34 of 36 scenarios, LLM-Only and Evidence-Aware RAG produced identical technique predictions.",
+             fontsize=9, color="#334155", style="italic")
     
     plt.tight_layout()
     fig.savefig(FIG_DIR / "figure1_classification.png")
@@ -137,16 +138,17 @@ def generate_figure1_confusion():
     x = np.arange(len(modes))
     width = 0.24
     
-    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    fig, ax = plt.subplots(figsize=(7.0, 3.6))
     
     r1 = ax.bar(x - width, tp, width, label="True Positives (TP)", color="#059669", edgecolor="white", zorder=3)
     r2 = ax.bar(x, fp, width, label="False Positives (FP)", color="#DC2626", edgecolor="white", zorder=3)
     r3 = ax.bar(x + width, fn, width, label="False Negatives (FN)", color="#D97706", edgecolor="white", zorder=3)
     
     ax.set_xticks(x)
-    ax.set_xticklabels(modes, fontweight="bold", fontsize=10.5)
-    ax.set_ylabel("Technique Detection Count", fontweight="semibold")
-    ax.set_title("MITRE ATT&CK Classification Event Breakdown\n(Cumulative Counts Pooled Across 36 Attack Scenarios)", pad=14)
+    ax.set_xticklabels(modes, fontweight="bold", fontsize=11)
+    ax.set_ylabel("Technique Count", fontweight="bold", fontsize=11)
+    ax.tick_params(axis="y", labelsize=10.5)
+    ax.set_title("MITRE ATT&CK Classification Event Breakdown\n(Cumulative Counts Across 36 Attack Scenarios)", pad=32, fontsize=12.5)
     ax.set_ylim(0, 52)
     ax.grid(axis="y", zorder=0)
     
@@ -157,13 +159,13 @@ def generate_figure1_confusion():
             ax.annotate(f"{int(h)}",
                         xy=(rect.get_x() + rect.get_width() / 2, h),
                         xytext=(0, 3), textcoords="offset points",
-                        ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#1E293B")
+                        ha="center", va="bottom", fontsize=10.5, fontweight="bold", color="#0F172A")
             
-    ax.legend(loc="upper right", framealpha=0.95, edgecolor="#CBD5E1")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, framealpha=0.95, edgecolor="#CBD5E1", fontsize=9.5)
     
-    fig.text(0.12, -0.04,
-             "Classification structure: Multi-label technique set prediction. Total expected technique instances across 36 scenarios = 54.\nEvidence-Aware RAG: 43 TP, 3 FP (2 in Case 20 due to context distraction), 11 FN.",
-             fontsize=8, color="#475569", style="italic")
+    fig.text(0.08, -0.05,
+             "Multi-label technique prediction (54 total ground-truth instances across 36 scenarios).\nEvidence-Aware RAG: 43 TP, 3 FP (2 in Case 20 context distraction), 11 FN.",
+             fontsize=9, color="#334155", style="italic")
     
     plt.tight_layout()
     fig.savefig(FIG_DIR / "figure1_confusion_counts.png")
@@ -185,34 +187,34 @@ def generate_figure2_ablation():
     x = np.arange(len(metrics))
     width = 0.25
     
-    fig, ax = plt.subplots(figsize=(8.5, 4.8))
+    fig, ax = plt.subplots(figsize=(7.6, 3.9))
     
-    r1 = ax.bar(x - width, std_rag, width, label="Standard RAG (Dense Embedding - Unanchored)", color=PALETTE["standard_rag"], edgecolor="white", zorder=3)
-    r2 = ax.bar(x, ea_rag, width, label="Evidence-Aware RAG (Entity-Anchored Dual Retrieval)", color=PALETTE["evidence_aware"], edgecolor="white", zorder=3)
-    r3 = ax.bar(x + width, hashing, width, label="Token Hashing (Offline Lexical Baseline - No LLM)", color=PALETTE["token_hashing"], edgecolor="white", zorder=3)
+    r1 = ax.bar(x - width, std_rag, width, label="Standard RAG (Unanchored)", color=PALETTE["standard_rag"], edgecolor="white", zorder=3)
+    r2 = ax.bar(x, ea_rag, width, label="Evidence-Aware RAG", color=PALETTE["evidence_aware"], edgecolor="white", zorder=3)
+    r3 = ax.bar(x + width, hashing, width, label="Token Hashing (Lexical)", color=PALETTE["token_hashing"], edgecolor="white", zorder=3)
     
     ax.set_xticks(x)
-    ax.set_xticklabels(metrics, fontweight="bold", fontsize=10.5)
-    ax.set_ylabel("Metric Score (0.00 – 1.00)", fontweight="semibold")
-    ax.set_title("Security Knowledge Retrieval Ablation Study\n(Isolated Search Over 1,762 Indexed Vector Chunks, N = 40 Scenarios, No LLM)", pad=14)
+    ax.set_xticklabels(metrics, fontweight="bold", fontsize=11)
+    ax.set_ylabel("Metric Score (0.00 – 1.00)", fontweight="bold", fontsize=11)
+    ax.tick_params(axis="y", labelsize=10.5)
+    ax.set_title("Security Knowledge Retrieval Ablation Study\n(1,762 Vector Chunks, N = 40 Scenarios, No LLM)", pad=32, fontsize=12.5)
     ax.set_ylim(0, 1.15)
     ax.grid(axis="y", zorder=0)
     
-    # Annotate exact values
+    # Annotate exact values cleanly without horizontal crowding
     for rects in [r1, r2, r3]:
         for rect in rects:
             h = rect.get_height()
-            pct_label = f"{h:.1%}" if "Recall" in metrics[int(rect.get_x() + 0.5)] else f"{h:.4f}"
             ax.annotate(f"{h:.4f}\n({h*40:.0f}/40)" if "Recall" in metrics[min(int(rect.get_x() + 0.5), 2)] else f"{h:.4f}",
                         xy=(rect.get_x() + rect.get_width() / 2, h),
                         xytext=(0, 3), textcoords="offset points",
-                        ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#1E293B")
+                        ha="center", va="bottom", fontsize=8.4, fontweight="bold", color="#0F172A")
             
-    ax.legend(loc="upper left", framealpha=0.95, edgecolor="#CBD5E1")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, framealpha=0.95, edgecolor="#CBD5E1", fontsize=9.2)
     
-    fig.text(0.12, -0.04,
-             "Key Finding: Entity anchoring boosts Recall@1 from 22.5% to 90.0% (+67.5 percentage points), overcoming semantic drift in raw security logs.\nToken Hashing serves as an offline lexical retrieval baseline, not an end-to-end LLM triage mode.",
-             fontsize=8, color="#475569", style="italic")
+    fig.text(0.08, -0.05,
+             "Entity anchoring boosts Recall@1 from 22.5% to 90.0% (+67.5 pp), solving semantic drift.\nToken Hashing is an offline lexical baseline, not an end-to-end generative triage mode.",
+             fontsize=9, color="#334155", style="italic")
     
     plt.tight_layout()
     fig.savefig(FIG_DIR / "figure2_retrieval_ablation.png")
@@ -284,7 +286,7 @@ def generate_figure3_latency():
     stds  = [np.std(d, ddof=1) for d in data]
     medians = [np.median(d) for d in data]
     
-    fig, ax = plt.subplots(figsize=(8.0, 4.6))
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
     
     x = np.arange(len(modes))
     width = 0.45
@@ -297,28 +299,30 @@ def generate_figure3_latency():
     np.random.seed(42)
     for idx, d in enumerate(data):
         jitter = np.random.normal(0, 0.04, size=len(d))
-        ax.scatter(x[idx] + jitter, d, color="white", edgecolor="#1E293B", s=22, alpha=0.75, zorder=4)
+        ax.scatter(x[idx] + jitter, d, color="white", edgecolor="#1E293B", s=24, alpha=0.8, zorder=4)
         
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontweight="bold", fontsize=10)
-    ax.set_ylabel("End-to-End Wall Latency (Seconds)", fontweight="semibold")
-    ax.set_title("End-to-End Triage Wall Latency by Analysis Mode\n(Mean ± Standard Deviation & Individual Scenario Runs, N = 40 per mode)", pad=14)
-    ax.set_ylim(0, 105)
+    ax.set_xticklabels(labels, fontweight="bold", fontsize=10.5)
+    ax.set_ylabel("End-to-End Latency (Seconds)", fontweight="bold", fontsize=11)
+    ax.tick_params(axis="y", labelsize=10.5)
+    ax.set_title("End-to-End Triage Wall Latency by Analysis Mode\n(Mean ± SD & Individual Runs, N = 40 per mode)", pad=14, fontsize=12.5)
+    ax.set_ylim(0, 118)
     ax.grid(axis="y", zorder=0)
     
-    # Annotate mean, std, median
+    # Annotate mean, std, median cleanly above all scatter points
     for idx in range(len(modes)):
         m_val = means[idx]
         s_val = stds[idx]
         med_val = medians[idx]
+        y_callout = max(max(data[idx]), m_val + s_val) + 4.5
         ax.annotate(f"Mean: {m_val:.1f}s ± {s_val:.1f}s\nMedian: {med_val:.1f}s",
-                    xy=(x[idx], m_val + s_val + 3.0),
-                    ha="center", va="bottom", fontsize=9, fontweight="bold", color="#1E293B",
-                    bbox=dict(boxstyle="round,pad=0.25", fc="#F8FAFC", ec="#CBD5E1", lw=0.8))
+                    xy=(x[idx], y_callout),
+                    ha="center", va="bottom", fontsize=10, fontweight="bold", color="#0F172A",
+                    bbox=dict(boxstyle="round,pad=0.3", fc="#F8FAFC", ec="#94A3B8", lw=0.9))
         
-    fig.text(0.12, -0.04,
-             "Note: Latency is driven almost entirely (99.5%) by local Ollama Qwen3:8B token generation on host hardware.\nStandard RAG (51.6s) and Evidence-Aware (50.5s) take longer than LLM-Only (24.0s) due to larger retrieved prompt context.",
-             fontsize=8, color="#475569", style="italic")
+    fig.text(0.08, -0.05,
+             "Latency is driven (99.5%) by local Ollama Qwen3:8B autoregressive token generation.\nStandard RAG (51.6s) and Evidence-Aware (50.5s) exceed LLM-Only (24.0s) due to context length.",
+             fontsize=9, color="#334155", style="italic")
     
     plt.tight_layout()
     fig.savefig(FIG_DIR / "figure3_end_to_end_latency.png")
@@ -332,33 +336,36 @@ def generate_figure3_latency():
 def generate_figure4_retrieval_latency():
     print("Generating Figure 4: Retrieval Latency...")
     methods = [
-        "Token Hashing Baseline\n(Offline Lexical Lookup)",
-        "Standard RAG\n(Single Dense Vector Search)",
-        "Evidence-Aware RAG\n(Entity Extraction + Dual Vector Filtering)"
+        "Token Hashing\n(Offline Lexical)",
+        "Standard RAG\n(Dense Vector)",
+        "Evidence-Aware RAG\n(Entity + Dual Filter)"
     ]
     # Authoritative latency in milliseconds from ablation.json
     latencies = [38.85, 51.47, 240.17]
     colors = [PALETTE["token_hashing"], PALETTE["standard_rag"], PALETTE["evidence_aware"]]
     
-    fig, ax = plt.subplots(figsize=(8.0, 4.4))
+    fig, ax = plt.subplots(figsize=(7.2, 3.4))
     
-    bars = ax.barh(methods, latencies, color=colors, height=0.45, edgecolor="white", zorder=3)
-    ax.set_xlabel("Mean Search Latency (Milliseconds)", fontweight="semibold")
-    ax.set_title("Knowledge Retrieval Search Latency\n(Sub-Second Vector Matching Across 1,762 Indexed Chunks in Qdrant, N = 40)", pad=14)
-    ax.set_xlim(0, 300)
+    bars = ax.barh(methods, latencies, color=colors, height=0.48, edgecolor="white", zorder=3)
+    ax.set_xlabel("Mean Search Latency (Milliseconds)", fontweight="bold", fontsize=11)
+    ax.tick_params(axis="both", labelsize=10.5)
+    for lbl in ax.get_yticklabels():
+        lbl.set_fontweight("bold")
+    ax.set_title("Knowledge Retrieval Search Latency\n(Sub-Second Vector Matching Across 1,762 Chunks in Qdrant, N = 40)", pad=12, fontsize=12.5)
+    ax.set_xlim(0, 410)
     ax.grid(axis="x", zorder=0)
     
     for bar in bars:
         w = bar.get_width()
         pct_of_pipeline = (w / 1000.0) / 50.5 * 100.0
-        ax.annotate(f"{w:.1f} ms  ({pct_of_pipeline:.2f}% of pipeline)",
+        ax.annotate(f"{w:.1f} ms ({pct_of_pipeline:.2f}%)",
                     xy=(w, bar.get_y() + bar.get_height() / 2),
                     xytext=(6, 0), textcoords="offset points",
-                    ha="left", va="center", fontsize=9.5, fontweight="bold", color="#1E293B")
+                    ha="left", va="center", fontsize=10.5, fontweight="bold", color="#0F172A")
         
-    fig.text(0.12, -0.04,
-             "Scale Distinction: Retrieval latency operates in milliseconds (38.9 - 240.2 ms), accounting for <0.5% of total triage wall time.\nEvidence-Aware RAG executes entity observable extraction and metadata payload filtering in 240.2 ms.",
-             fontsize=8, color="#475569", style="italic")
+    fig.text(0.08, -0.05,
+             "Scale Distinction: Retrieval runs in milliseconds (38.9–240.2 ms), accounting for <0.5% of total wall time.",
+             fontsize=9, color="#334155", style="italic")
     
     plt.tight_layout()
     fig.savefig(FIG_DIR / "figure4_retrieval_latency.png")
@@ -453,66 +460,86 @@ def generate_figure5_heatmap():
 
 
 # =============================================================================
-# FIGURE 6: Benign Negative-Control Analysis (Detailed Breakdown)
+# FIGURE 6: Benign Negative-Control Analysis (Severity Containment Chart)
 # =============================================================================
 def generate_figure6_benign():
-    print("Generating Figure 6: Benign Negative Controls...")
-    benign_cases = [
-        ("Nessus Scan\n(case-37-authorized-nessus-scan)", "Vulnerability scanner generating port traffic", "HIGH (False Alarm)", "MEDIUM (PASS)", "MEDIUM (PASS)"),
-        ("Backup Rsync\n(case-38-routine-backup-service)", "Authorized scheduled offsite backup sync", "MEDIUM (PASS)", "MEDIUM (PASS)", "MEDIUM (PASS)"),
-        ("Git SSH Clone\n(case-39-developer-git-ssh-clone)", "Legitimate developer git over SSH activity", "LOW (PASS)", "LOW (PASS)", "LOW (PASS)"),
-        ("PowerShell Update\n(case-40-windows-update-powershell)", "Administrative OS module maintenance", "MEDIUM (PASS)", "HIGH (False Alarm)", "HIGH (False Alarm)")
+    print("Generating Figure 6: Benign Negative Controls (Severity Containment Chart)...")
+    scenarios = [
+        "Case 37:\nAuthorized\nNessus Scan",
+        "Case 38:\nRoutine DB\nBackup Rsync",
+        "Case 39:\nDeveloper\nGit SSH Clone",
+        "Case 40:\nWindows Update\nPowerShell",
     ]
-    
-    # 4 scenarios x 3 modes
-    # Plot accuracy cards
-    fig, ax = plt.subplots(figsize=(9.0, 4.4))
-    ax.axis("off")
-    
-    table_data = [
-        ["Scenario Identifier", "Observed Telemetry Description", "LLM-Only (Zero-Shot)", "Standard RAG", "Evidence-Aware RAG"],
-        ["Case 37: Nessus Scan", "Authorized network vulnerability scan", "HIGH (False Alarm)", "MEDIUM (PASS)", "MEDIUM (PASS)"],
-        ["Case 38: Backup Rsync", "Scheduled daily database rsync backup", "MEDIUM (PASS)", "MEDIUM (PASS)", "MEDIUM (PASS)"],
-        ["Case 39: Git SSH Clone", "Developer git pull over port 22", "LOW (PASS)", "LOW (PASS)", "LOW (PASS)"],
-        ["Case 40: PS Update", "Scheduled OS PowerShell module update", "MEDIUM (PASS)", "HIGH (False Alarm)", "HIGH (False Alarm)"],
-        ["Aggregate Accuracy", "Expected: Low/Medium (Non-critical)", "3/4 (75.0%)", "3/4 (75.0%)", "3/4 (75.0%)"]
+    sev_map = {"low": 1, "medium": 2, "high": 3, "critical": 4}
+    modes = ["llm_only", "standard_rag", "evidence_aware"]
+    mode_labels = {
+        "llm_only": "LLM-Only (3/4: Failed C37)",
+        "standard_rag": "Std RAG (3/4: Failed C40)",
+        "evidence_aware": "Evidence-Aware (3/4: Failed C40)",
+    }
+    benign_ids = [
+        "case-37-authorized-nessus-scan",
+        "case-38-routine-backup-service",
+        "case-39-developer-git-ssh-clone",
+        "case-40-windows-update-powershell",
     ]
-    
-    table = ax.table(cellText=table_data, loc="center", cellLoc="center")
-    table.auto_set_font_size(False)
-    table.set_fontsize(9.5)
-    table.scale(1.0, 2.0)
-    
-    # Style header row
-    for j in range(5):
-        cell = table[(0, j)]
-        cell.set_facecolor(PALETTE["llm_only"])
-        cell.set_text_props(color="white", weight="bold")
-        
-    # Style aggregate row
-    for j in range(5):
-        cell = table[(5, j)]
-        cell.set_facecolor("#E2E8F0")
-        cell.set_text_props(weight="bold")
-        
-    # Color code PASS and False Alarm
-    for i in range(1, 5):
-        for j in range(2, 5):
-            cell = table[(i, j)]
-            txt = cell.get_text().get_text()
-            if "PASS" in txt:
-                cell.set_facecolor("#DCFCE7")  # Soft green
-                cell.set_text_props(color="#166534", weight="bold")
-            elif "False Alarm" in txt:
-                cell.set_facecolor("#FEE2E2")  # Soft red
-                cell.set_text_props(color="#991B1B", weight="bold")
-                
-    ax.set_title("Benign Negative-Control Evaluation (N = 4 Scenarios)\nSeverity Moderation & False-Alarm Containment Across Analysis Modes", pad=18)
-    
-    fig.text(0.12, 0.04,
-             "Critical Insight: LLM-Only false-alarms on Nessus vulnerability scans; RAG moderates severity to Medium due to scanner documentation.\nConversely, both RAG modes elevate PowerShell updates due to defensive bias from retrieved script-execution techniques. (N = 4 preliminary sample).",
-             fontsize=8, color="#475569", style="italic")
-    
+
+    # Pull actual predicted_band values directly from audited benchmark records
+    recs = {(r["case_id"], r["mode"]): r for r in RECORDS if r.get("is_benign")}
+    vals = {
+        m: [sev_map[recs[(cid, m)]["benign_eval"]["predicted_band"]] for cid in benign_ids]
+        for m in modes
+    }
+
+    x = np.arange(len(scenarios))
+    width = 0.25
+
+    fig, ax = plt.subplots(figsize=(8.8, 4.7))
+
+    # Shaded safe vs false-alarm bands
+    ax.axhspan(0, 2.68, color="#ECFDF5", alpha=0.65, zorder=0)
+    ax.axhspan(2.68, 3.65, color="#FEF2F2", alpha=0.65, zorder=0)
+    ax.axhline(2.68, color="#DC2626", linestyle="--", linewidth=1.6, zorder=2)
+    ax.text(1.5, 2.75, "False-Alarm Threshold (HIGH = False Positive)", ha="center", va="bottom",
+            fontsize=9.8, fontweight="bold", color="#991B1B",
+            bbox=dict(boxstyle="round,pad=0.22", fc="#FEF2F2", ec="#FECACA", lw=0.8))
+
+    r1 = ax.bar(x - width, vals["llm_only"], width, label=mode_labels["llm_only"],
+                color=PALETTE["llm_only"], edgecolor="white", zorder=3)
+    r2 = ax.bar(x, vals["standard_rag"], width, label=mode_labels["standard_rag"],
+                color=PALETTE["standard_rag"], edgecolor="white", zorder=3)
+    r3 = ax.bar(x + width, vals["evidence_aware"], width, label=mode_labels["evidence_aware"],
+                color=PALETTE["evidence_aware"], edgecolor="white", zorder=3)
+
+    inv_label = {1: "LOW\n(PASS)", 2: "MED\n(PASS)", 3: "HIGH\n(FP)"}
+    for rects in [r1, r2, r3]:
+        for rect in rects:
+            h = int(rect.get_height())
+            txt = inv_label[h]
+            txt_col = "#991B1B" if h >= 3 else "#065F46"
+            ax.annotate(txt,
+                        xy=(rect.get_x() + rect.get_width() / 2, h),
+                        xytext=(0, 4), textcoords="offset points",
+                        ha="center", va="bottom", fontsize=8.8, fontweight="bold", color=txt_col)
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(scenarios, fontweight="bold", fontsize=10.5)
+    ax.set_yticks([1, 2, 3])
+    ax.set_yticklabels(["1: LOW\n(Target)", "2: MEDIUM\n(Contained)", "3: HIGH\n(False Alarm)"],
+                       fontweight="bold", fontsize=10)
+    ax.set_ylim(0, 3.65)
+    ax.set_xlim(-0.55, 3.55)
+    ax.set_ylabel("Predicted Severity Level", fontweight="bold", fontsize=11)
+    ax.set_title("Benign Negative-Control Severity Containment (N = 4 Scenarios)\nDivergent Failure Modes Behind Genuine 3/4 (75.0%) Mode Tie",
+                 pad=34, fontsize=12.5)
+    ax.grid(axis="y", zorder=1)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3,
+              framealpha=0.95, edgecolor="#CBD5E1", fontsize=8.8)
+
+    fig.text(0.06, -0.05,
+             "Actual Audited Benchmark (20261109): LLM-Only flags Nessus (Case 37, HIGH FP) with 0 evidence citations;\nRAG fixes Nessus (MEDIUM PASS, chunk-grounded) but elevates Windows Update PowerShell (Case 40, HIGH FP).",
+             fontsize=9.0, color="#334155", style="italic")
+
     plt.tight_layout()
     fig.savefig(FIG_DIR / "figure6_benign_controls.png")
     fig.savefig(FIG_DIR / "figure6_benign_controls.svg")
@@ -525,26 +552,27 @@ def generate_figure6_benign():
 def generate_figure7_cve():
     print("Generating Figure 7: CVE Grounding Case Study...")
     
-    modes = ["Ground Truth Target", "LLM-Only (Zero-Shot)", "Standard RAG", "Evidence-Aware RAG"]
+    modes = ["Ground Truth", "LLM-Only\n(Zero-Shot)", "Standard RAG", "Evidence-Aware\nRAG"]
     cve_preds = [
-        "CVE-2021-44228\n(Apache Log4j RCE)",
-        "None (Missed)\n(Generic prose without CVE)",
-        "CVE-2021-44228\n(Retrieved Chunk 1682)",
-        "CVE-2021-44228\n(Retrieved Chunk 1682)"
+        "CVE-2021-44228\n(Log4j RCE)",
+        "None (Missed)\n(No CVE cited)",
+        "CVE-2021-44228\n(Chunk 1682)",
+        "CVE-2021-44228\n(Chunk 1682)"
     ]
     f1_scores = [1.0, 0.0, 1.0, 1.0]
     colors = ["#475569", "#DC2626", "#059669", "#059669"]
     
-    fig, ax = plt.subplots(figsize=(8.5, 4.4))
+    fig, ax = plt.subplots(figsize=(7.6, 3.7))
     
     x = np.arange(len(modes))
-    bars = ax.bar(x, f1_scores, color=colors, width=0.48, edgecolor="white", zorder=3)
+    bars = ax.bar(x, f1_scores, color=colors, width=0.46, edgecolor="white", zorder=3)
     
     ax.set_xticks(x)
-    ax.set_xticklabels(modes, fontweight="bold", fontsize=10)
-    ax.set_ylabel("Vulnerability Identification F1-Score", fontweight="semibold")
-    ax.set_title("Vulnerability Grounding Case Study: Apache Log4Shell Exploitation\n(Scenario case-29-log4shell-exploitation, Expected Vulnerability: CVE-2021-44228)", pad=16)
-    ax.set_ylim(0, 1.25)
+    ax.set_xticklabels(modes, fontweight="bold", fontsize=11)
+    ax.set_ylabel("CVE F1-Score", fontweight="bold", fontsize=11)
+    ax.tick_params(axis="y", labelsize=10.5)
+    ax.set_title("Vulnerability Grounding: Apache Log4Shell Exploitation\n(Case 29, Expected Vulnerability: CVE-2021-44228)", pad=14, fontsize=12.5)
+    ax.set_ylim(0, 1.42)
     ax.grid(axis="y", zorder=0)
     
     for idx, bar in enumerate(bars):
@@ -552,13 +580,13 @@ def generate_figure7_cve():
         desc = cve_preds[idx]
         ax.annotate(f"F1 = {h:.1f}\n{desc}",
                     xy=(bar.get_x() + bar.get_width() / 2, max(h, 0.08)),
-                    xytext=(0, 5), textcoords="offset points",
-                    ha="center", va="bottom", fontsize=9, fontweight="bold", color="#1E293B",
-                    bbox=dict(boxstyle="round,pad=0.25", fc="#F8FAFC", ec="#CBD5E1", lw=0.8))
+                    xytext=(0, 6), textcoords="offset points",
+                    ha="center", va="bottom", fontsize=10.0, fontweight="bold", color="#0F172A",
+                    bbox=dict(boxstyle="round,pad=0.30", fc="#F8FAFC", ec="#94A3B8", lw=0.9))
         
-    fig.text(0.12, -0.04,
-             "Dataset Context: 39 of 40 scenarios contain NO expected CVEs (100% True-Negative abstention across all modes).\nOn the single active exploit scenario, parametric weights failed to recall the CVE, whereas external RAG achieved perfect grounding.",
-             fontsize=8, color="#475569", style="italic")
+    fig.text(0.08, -0.04,
+             "39 of 40 scenarios contain no expected CVEs (100% True-Negative abstention across all modes).\nOn Case 29, standalone LLM failed while RAG achieved perfect vulnerability grounding.",
+             fontsize=9.2, color="#334155", style="italic")
     
     plt.tight_layout()
     fig.savefig(FIG_DIR / "figure7_cve_grounding.png")
